@@ -17,7 +17,10 @@ export function MenuLateral({ caminhosExistentes }: { caminhosExistentes?: Reado
   const grupos = usuario ? menuVisivel(perfil, caminhosExistentes ?? caminhosDasRotas()) : []
 
   return (
-    <aside className="flex h-screen w-menu shrink-0 flex-col border-r border-menu-borda bg-primaria text-menu-texto">
+    <aside
+      data-rolagem="escura"
+      className="flex h-screen w-menu shrink-0 flex-col border-r border-menu-borda bg-primaria text-menu-texto"
+    >
       <div className="flex items-center gap-3 px-6 pt-6 pb-4">
         <LogoR />
         <div className="min-w-0">

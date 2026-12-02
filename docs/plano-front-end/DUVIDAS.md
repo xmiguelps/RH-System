@@ -29,6 +29,7 @@
 | 2026-11-18 | `D-V-contraste` | **B:** cores abaixo do mínimo de contraste **escurecidas** (`primaria-media` #217878, `borda-campo` #7a9591, número da bolinha do menu em `text-texto`). **Manda sobre os valores de `04-visual.md`.** | `index.css`; `shared/ui/Bolinha.tsx`; `app/contraste.test.tsx` |
 | 2026-11-18 | `D-V-avaliacao-encerrada` | **B:** "Ver minhas respostas" de avaliação **já encerrada** fica **sem o atalho** (a API não traz o avaliado na lista). | Meus formulários; `listarMeusFormularios` |
 | 2026-11-18 | `D-V-token-na-url` | **Mantido:** o código do link de definir senha fica no endereço da página (o site manda `Referrer-Policy: no-referrer`, o link vale uma vez e recarregar a página continua funcionando). | `/definir-senha?token=...` |
+| 2026-12-02 | `D-F8-2` | **Sem plano B** na demo: a API não pode cair no dia, então o roteiro não descreve a demo simulada. | `PROGRESSO.md`, "Roteiro da demo" |
 
 ## Modelo de uma dúvida
 
@@ -65,7 +66,6 @@ Só estão aqui as que **continuam abertas** (as respondidas estão em "Decisõe
 | Código | Nasce em | O que fazer enquanto o dono não responder (o padrão) |
 |---|---|---|
 | `D-F8-1` | `fichas\fatia-8.md`, seção "9. Dúvidas que a sessão pode registrar" (roteiro da demo) | Descreva os quatro fluxos no roteiro; o dono corta. |
-| `D-F8-2` | `fichas\fatia-8.md`, seção 9 (plano B da demo) | Se a API cair, mostre as telas pelo servidor de desenvolvimento com os dados de `ELENCO.md`, avisando a banca. |
 | `D-F8-3` | `fichas\fatia-8.md`, seção 9 (resolução do projetor) | Projete para 1366 px, com piso de 1280 px (`04-visual.md`, seção 9). |
 
 **Não é dúvida:** CPF e telefone completos do RH aparecem **com pontuação** (`846.392.710-69`, `(11) 98765-4410`); é o padrão adotado.
@@ -336,7 +336,7 @@ Só estão aqui as que **continuam abertas** (as respondidas estão em "Decisõe
 - **Resposta do dono:** 2026-11-18: A: manter como está.
 - **O que mudou por causa da resposta:** Nada no código: é o que já estava construído. (linha em "Decisões do dono".)
 
-### D-F8-1 · Quais fluxos entram no roteiro da demo · aberta
+### D-F8-1 · A decidir: fluxos do roteiro da demo · aberta
 
 - **Registrada em:** 2026-11-17 (F8)
 - **Bloqueia:** não
@@ -344,7 +344,7 @@ Só estão aqui as que **continuam abertas** (as respondidas estão em "Decisõe
 - **Texto para colar para o dono:**
 
   ```
-  Mensagem para o dono: dúvida D-F8-1 do front-end do RH-System (roteiro da demo)
+  Mensagem para o dono: dúvida D-F8-1 do front-end do RH-System (a decidir: fluxos do roteiro da demo)
 
   Olá! Estou fechando o front-end do RH-System e preciso de uma decisão sua.
 
@@ -355,10 +355,10 @@ Só estão aqui as que **continuam abertas** (as respondidas estão em "Decisõe
   Enquanto isso: o roteiro traz todos, numerados.
   ```
 
-- **Resposta do dono:** 2026-11-18: O dono pediu para deixar pendente por enquanto. Continua aberta.
+- **Resposta do dono:** 2026-12-02: o dono disse que isso será decidido depois. Continua aberta (a decidir).
 - **O que mudou por causa da resposta:** (vazio)
 
-### D-F8-2 · Plano B da demo · aberta
+### D-F8-2 · Plano B da demo · respondida
 
 - **Registrada em:** 2026-11-17 (F8)
 - **Bloqueia:** não
@@ -377,10 +377,10 @@ Só estão aqui as que **continuam abertas** (as respondidas estão em "Decisõe
   Enquanto isso: o roteiro descreve o plano B com o aviso.
   ```
 
-- **Resposta do dono:** 2026-11-18: O dono não tem preferência por enquanto; vale o padrão (descrever o plano B com o aviso). Continua aberta.
-- **O que mudou por causa da resposta:** (vazio)
+- **Resposta do dono:** 2026-12-02: não precisa de plano B: a API não pode cair no dia da demo.
+- **O que mudou por causa da resposta:** tirei o plano B do roteiro e da lista do ensaio (`PROGRESSO.md`); nada no código. (Linha em "Decisões do dono".)
 
-### D-F8-3 · Resolução do projetor · aberta
+### D-F8-3 · A decidir: resolução do projetor · aberta
 
 - **Registrada em:** 2026-11-17 (F8)
 - **Bloqueia:** não
@@ -388,7 +388,7 @@ Só estão aqui as que **continuam abertas** (as respondidas estão em "Decisõe
 - **Texto para colar para o dono:**
 
   ```
-  Mensagem para o dono: dúvida D-F8-3 do front-end do RH-System (resolução da apresentação)
+  Mensagem para o dono: dúvida D-F8-3 do front-end do RH-System (a decidir: resolução do projetor)
 
   Olá! Estou fechando o front-end do RH-System e preciso de uma informação sua.
 
@@ -399,5 +399,5 @@ Só estão aqui as que **continuam abertas** (as respondidas estão em "Decisõe
   Enquanto isso: sigo com 1366×768 como referência.
   ```
 
-- **Resposta do dono:** 2026-11-18: O dono ainda não sabe a resolução; vale 1366×768 como referência até ele confirmar. Continua aberta.
+- **Resposta do dono:** 2026-12-02: o dono não sabe a resolução. Continua aberta (a decidir); vale 1366×768 como referência até ele confirmar.
 - **O que mudou por causa da resposta:** (vazio)
