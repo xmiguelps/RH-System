@@ -17,13 +17,15 @@ const pdf = (nome: string) => new File(['%PDF'], nome, { type: 'application/pdf'
 
 /** Lê as partes do multipart que o `capturar` resume (a parte JSON e as repetidas). */
 function lerPartes(caminho: string) {
-  const lido: { respostas?: unknown; tipoDasRespostas?: string; arquivos?: string[] } = {}
+  const lido: { respostas?: unknown; tipoDaParte?: string; arquivos?: string[] } = {}
   servidor.use(
     http.post(caminho, async ({ request }) => {
       const formulario = await request.clone().formData()
-      const respostas = formulario.get('respostas') as File
-      lido.respostas = JSON.parse(await respostas.text())
-      lido.tipoDasRespostas = respostas.type
+      // A API lê `respostas` como campo de texto do formulário: um Blob viraria uma parte de arquivo
+      // (filename="blob") e chegaria vazio. Por isso o tipo da parte tem de ser texto.
+      const respostas = formulario.get('respostas')
+      lido.tipoDaParte = typeof respostas
+      lido.respostas = JSON.parse(String(respostas))
       lido.arquivos = formulario.getAll('arquivos').map((a) => (a as File).name)
       return undefined
     }),
@@ -32,7 +34,7 @@ function lerPartes(caminho: string) {
 }
 
 describe('responderFormulario (multipart)', () => {
-  it('respostas em JSON (application/json), arquivos pela posicao e avaliadoId nas avaliacoes, conforme', async () => {
+  it('respostas em JSON como campo de texto (nao como arquivo), arquivos pela posicao e avaliadoId nas avaliacoes, conforme', async () => {
     const envio = capturar('responderFormulario')
     const partes = lerPartes('*/api/eu/formularios/:formularioId/respostas')
     await responderFormulario(
@@ -56,7 +58,7 @@ describe('responderFormulario (multipart)', () => {
         { perguntaId: 301, valorEscala: 4 },
         { perguntaId: 304, arquivoIndice: 0 },
       ],
-      tipoDasRespostas: 'application/json',
+      tipoDaParte: 'string',
       arquivos: ['comprovante.pdf'],
     })
     envio.conforme()

@@ -10,16 +10,17 @@ function semResposta(): never {
   throw new ErroDeApi(500, 'Resposta inesperada da API.')
 }
 
-/** A parte `respostas` vai como JSON (`application/json`, como o `encoding` do contrato). */
+/**
+ * A parte `respostas` vai como texto JSON. Não pode ser um `Blob`: no navegador um `Blob` entra no
+ * `FormData` com `filename="blob"`, vira parte de arquivo, e a API (que lê `respostas` como campo de
+ * texto do formulário) a recebe vazia e recusa o envio com "Informe as respostas".
+ */
 function partesDasRespostas(
   formulario: FormData,
   respostas: readonly Item[],
   arquivos: readonly File[],
 ) {
-  formulario.append(
-    'respostas',
-    new Blob([JSON.stringify(respostas)], { type: 'application/json' }),
-  )
+  formulario.append('respostas', JSON.stringify(respostas))
   for (const arquivo of arquivos) formulario.append('arquivos', arquivo)
 }
 

@@ -76,16 +76,17 @@ describe('enviarHolerite (multipart)', () => {
 })
 
 describe('enviarHoleritesEmLote (multipart)', () => {
-  it('campos comuns, itens em JSON (application/json) e um "arquivos" por PDF', async () => {
+  it('campos comuns, itens em JSON como campo de texto (nao como arquivo) e um "arquivos" por PDF', async () => {
     const lote = capturar('enviarHoleritesEmLote')
-    let partes: { itens: unknown; tipoDosItens: string; arquivos: string[] } | null = null
+    let partes: { itens: unknown; tipoDaParte: string; arquivos: string[] } | null = null
     servidor.use(
       http.post('*/api/rh/holerites/lote', async ({ request }) => {
         const formulario = await request.clone().formData()
-        const itens = formulario.get('itens') as File
+        // A API lê `itens` como campo de texto do formulário: um Blob viraria uma parte de arquivo.
+        const itens = formulario.get('itens')
         partes = {
-          itens: JSON.parse(await itens.text()),
-          tipoDosItens: itens.type,
+          itens: JSON.parse(String(itens)),
+          tipoDaParte: typeof itens,
           arquivos: formulario.getAll('arquivos').map((a) => (a as File).name),
         }
         return undefined
@@ -109,7 +110,7 @@ describe('enviarHoleritesEmLote (multipart)', () => {
         { funcionarioId: 12, nomeDoArquivo: 'bruno-lima.pdf' },
         { funcionarioId: 21, nomeDoArquivo: 'diego-farias.pdf' },
       ],
-      tipoDosItens: 'application/json',
+      tipoDaParte: 'string',
       arquivos: ['bruno-lima.pdf', 'diego-farias.pdf'],
     })
     expect(lote.ultima().corpo).toMatchObject({ mes: '10', ano: '2026', noDiaDoPagamento: 'true' })
