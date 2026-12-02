@@ -32,24 +32,11 @@ beforeEach(() => {
 })
 
 describe('MenuLateral', () => {
-  it('mostra a marca, o nome da empresa de obterEmpresa e some a segunda linha com 404 EMPRESA_NAO_CONFIGURADA', async () => {
-    const { unmount } = montar('RH')
-    expect(await screen.findByText('Comercial Aurora Ltda')).toBeInTheDocument()
-    expect(screen.getByText('Portal de RH')).toBeInTheDocument()
-    unmount()
-    servidor.use(
-      http.get('*/api/eu/empresa', () =>
-        problema(404, {
-          title: 'Empresa não configurada.',
-          status: 404,
-          codigo: 'EMPRESA_NAO_CONFIGURADA',
-        }),
-      ),
-    )
+  it('mostra a logo do RH System no lugar da marca em texto e do nome da empresa', async () => {
     montar('RH')
-    expect(await screen.findByText('Portal de RH')).toBeInTheDocument()
-    await waitFor(() => expect(screen.queryByText('Comercial Aurora Ltda')).not.toBeInTheDocument())
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(await screen.findByRole('img', { name: 'RH System' })).toBeInTheDocument()
+    expect(screen.queryByText('Portal de RH')).not.toBeInTheDocument()
+    expect(screen.queryByText('Comercial Aurora Ltda')).not.toBeInTheDocument()
   })
 
   it.each([

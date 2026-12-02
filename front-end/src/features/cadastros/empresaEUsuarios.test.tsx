@@ -66,7 +66,7 @@ describe('Cadastros: Empresa', () => {
     expect(salvar.quantas()).toBe(0)
   })
 
-  it('envia o corpo conforme; sucesso mostra Configuração salva. e o nome novo no menu', async () => {
+  it('envia o corpo conforme; sucesso mostra Configuração salva. e o menu mostra a logo, não o nome da empresa', async () => {
     const salvar = capturar('salvarEmpresa')
     const { user } = renderizarTela('/rh/cadastros/empresa')
     const nome = await screen.findByLabelText('Nome da empresa')
@@ -89,7 +89,8 @@ describe('Cadastros: Empresa', () => {
     salvar.conforme()
     expect(await screen.findByText('Configuração salva.')).toBeInTheDocument()
     const menu = screen.getByRole('navigation', { name: 'Menu principal' }).closest('aside')!
-    expect(await within(menu).findByText('Aurora Nova Ltda')).toBeInTheDocument()
+    expect(within(menu).getByRole('img', { name: 'RH System' })).toBeInTheDocument()
+    expect(within(menu).queryByText('Aurora Nova Ltda')).not.toBeInTheDocument()
   })
 
   it('400 por campo marca o campo; erro de leitura diferente de 404 mostra Tentar de novo', async () => {
