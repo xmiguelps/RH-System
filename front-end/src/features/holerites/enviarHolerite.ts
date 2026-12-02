@@ -82,7 +82,8 @@ export async function enviarHoleritesEmLote(
       formulario.append('tipo', corpo.tipo)
       if (corpo.publicarEm) formulario.append('publicarEm', corpo.publicarEm)
       if (corpo.noDiaDoPagamento) formulario.append('noDiaDoPagamento', 'true')
-      formulario.append('itens', new Blob([JSON.stringify(itens)], { type: 'application/json' }))
+      // Texto, não `Blob`: o `Blob` viraria parte de arquivo e a API não leria `itens` como campo.
+      formulario.append('itens', JSON.stringify(itens))
       for (const item of campos.itens) formulario.append('arquivos', item.arquivo)
       return formulario
     },
