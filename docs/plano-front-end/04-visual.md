@@ -252,6 +252,8 @@ Os ícones do Figma são de traço fino e cantos arredondados, no estilo do Luci
 
 ## 6. O "R" do menu
 
+> **Substituída em 2026-12-02 (pedido do dono):** o "R" (com o texto e a linha de apoio) deixou de existir em todo o app. O componente `LogoR` foi removido; no lugar entrou `shared/ui/Logo.tsx`, que mostra a imagem `src/assets/logo-rh-system.png` (texto alternativo "RH System"). Ela aparece no topo do menu lateral e no topo do cartão das páginas públicas (entrar, esqueci minha senha, definir senha), sobre uma faixa na cor do menu, porque a logo é clara e foi feita para fundo escuro; na vitrine, sobre um bloco da mesma cor. O texto abaixo é o registro histórico da primeira versão. O `favicon.svg` segue o quadrado com a letra "R" (é só a letra, sem texto).
+
 Quadrado arredondado (38 × 34 px, raio ≈ 9) com a letra "R" em negrito, **medido**: fundo `#78cdd7` e letra `#0d5c63` (PNG 00, 468 px e 35 px na região da marca). Construa como componente (`LogoR`, um `<span>` com classes; **sem arquivo de imagem**, porque a política barra imagem `data:` e o Vite não pode embutir SVG pequeno). Sobre fundo claro (tela de entrar, que não tem print) use a versão invertida: fundo `primaria`, letra `primaria-clara`. O `favicon.svg` da fatia 0 (azul `#1d4ed8`, letras "RH") **não combina** com a paleta: a fundação o troca por um quadrado `#0d5c63` com a letra "R" `#78cdd7` (o arquivo é estático e vai a `public\`; a política permite imagem do próprio domínio).
 
 ---

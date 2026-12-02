@@ -11,7 +11,7 @@ import { Carregando } from './Carregando'
 import { Cartao } from './Cartao'
 import { EstadoVazio } from './EstadoVazio'
 import { Esqueleto } from './Esqueleto'
-import { LogoR } from './LogoR'
+import { Logo } from './Logo'
 import { Progresso } from './Progresso'
 import { Secao } from './Secao'
 import { Selo } from './Selo'
@@ -46,10 +46,11 @@ describe('componentes de exibicao', () => {
     expect(avatar).toHaveAttribute('data-tamanho', 'lista')
   })
 
-  it('LogoR mostra o R e some para leitor de tela', () => {
-    render(<LogoR tom="escuro" />)
-    expect(screen.getByText('R')).toHaveAttribute('aria-hidden', 'true')
-    expect(screen.getByText('R')).toHaveAttribute('data-tom', 'escuro')
+  it('Logo mostra a imagem da marca com o texto alternativo RH System', () => {
+    render(<Logo className="w-40" />)
+    const imagem = screen.getByRole('img', { name: 'RH System' })
+    expect(imagem).toHaveAttribute('src')
+    expect(imagem).toHaveClass('w-40')
   })
 
   it('Bolinha some com 0, null e undefined, mostra 4 e escreve 99+ acima de 99', () => {
