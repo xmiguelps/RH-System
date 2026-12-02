@@ -44,7 +44,7 @@ export function PaginaEntrar() {
     errors.email || errors.senha ? MENSAGEM_CAMPOS_VAZIOS : (erroDoServidor ?? undefined)
 
   return (
-    <CartaoPublico titulo="RH-System">
+    <CartaoPublico titulo="Entrar">
       <form noValidate onSubmit={enviar} className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
           <label htmlFor="entrar-email" className="text-tabela font-semibold text-texto">

@@ -25,7 +25,7 @@ import { Etapas } from '../../shared/ui/Etapas'
 import { Interruptor } from '../../shared/ui/Interruptor'
 import { Janela } from '../../shared/ui/Janela'
 import { JanelaDeConfirmacao } from '../../shared/ui/JanelaDeConfirmacao'
-import { LogoR } from '../../shared/ui/LogoR'
+import { Logo } from '../../shared/ui/Logo'
 import { Markdown } from '../../shared/ui/Markdown'
 import { MenuDeAcoes } from '../../shared/ui/MenuDeAcoes'
 import { OpcoesEmCartao } from '../../shared/ui/OpcoesEmCartao'
@@ -116,8 +116,9 @@ export default function Vitrine() {
           <Avatar nome="Bruno Lima" tamanho="menu" />
           <Avatar nome="Carlos Ribeiro" tamanho="ficha" />
           <Bolinha valor={4} />
-          <LogoR />
-          <LogoR tom="escuro" />
+          <div className="rounded-campo bg-primaria px-4 py-3">
+            <Logo className="w-40" />
+          </div>
         </div>
       </Secao>
 

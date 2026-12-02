@@ -28,6 +28,14 @@ beforeEach(() => {
 })
 
 describe('PaginaEntrar', () => {
+  it('PaginaEntrar mostra a logo no lugar do R com o nome, e o titulo Entrar', () => {
+    renderizarApp()
+    expect(screen.getByRole('img', { name: 'RH System' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Entrar' })).toBeInTheDocument()
+    expect(screen.queryByText('R')).not.toBeInTheDocument()
+    expect(screen.queryByText('RH-System')).not.toBeInTheDocument()
+  })
+
   it.each([
     [401, 'E-mail ou senha inválidos.'],
     [403, 'Seu acesso está desativado. Fale com o RH.'],

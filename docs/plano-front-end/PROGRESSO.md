@@ -343,3 +343,5 @@ O dono autorizou rodar o back-end completo no computador para provar o front (a 
 **Acabamentos da vistoria que o dono decidiu não fazer (2026-11-18):** avisar antes de sair de um assistente preenchido, nova tentativa quando a página do certificado leva 429, `role="status"` nos esqueletos e telas vazias, e barra de progresso no envio de arquivo grande (o `fetch` não mede envio; exigiria trocar a forma de enviar).
 
 **Registrado fora do escopo do front:** o `engines` do `package.json` pede Node `^22.22.2 || ^24.15.0` e este computador tem o 24.13.1 (avisa, mas roda); a revisão dos scripts `V001` a `V007` com o grupo, o ensaio e o ambiente no Azure são do dono.
+
+**A logo no lugar do "R" em todo o app (pedido do dono, 2026-12-02):** além do menu, a marca "R + texto" das páginas públicas (entrar, esqueci minha senha, definir senha) e da vitrine também deu lugar à logo. Novo `shared/ui/Logo.tsx` (usado pelo menu, pelo `CartaoPublico` e pela vitrine); `LogoR.tsx` foi removido. O título da tela de entrar passou de "RH-System" para "Entrar" (a marca agora é a imagem). O `favicon.svg` ficou como estava.
