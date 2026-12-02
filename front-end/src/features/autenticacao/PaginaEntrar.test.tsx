@@ -159,7 +159,7 @@ describe('PaginaEntrar', () => {
   it('PaginaEntrar com sucesso troca o login pelo shell', async () => {
     renderizarApp()
     await preencherEEntrar()
-    expect(await screen.findByText('Portal de RH')).toBeInTheDocument()
+    expect(await screen.findByRole('img', { name: 'RH System' })).toBeInTheDocument()
     expect(screen.queryByLabelText('Senha')).not.toBeInTheDocument()
   })
 })

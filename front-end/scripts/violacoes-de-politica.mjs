@@ -74,7 +74,7 @@
 //   `[FALHOU]` e o `PASSOU:` final é o que a "Prova padrão de fatia" exige.
 //
 // ATENÇÃO: os passos iniciais usam os textos da fatia 0 (botão "Entrar", rótulos "E-mail" e "Senha", a
-//   mensagem "Preencha o e-mail e a senha.", o texto "Portal de RH" do shell e o botão "Sair"). Se a
+//   mensagem "Preencha o e-mail e a senha.", a logo "RH System" do menu do shell e o botão "Sair"). Se a
 //   fundação (fatia 1a) mudar algum deles, atualize os passos junto, na mesma tarefa.
 //
 // O QUE ESTE SCRIPT NÃO PROVA
@@ -348,7 +348,7 @@ const PASSOS = [
       await pagina.getByLabel('E-mail').fill('ana.souza@empresa.com.br')
       await pagina.getByLabel('Senha').fill('Senha#Forte123')
       await pagina.getByRole('button', { name: 'Entrar' }).click()
-      await pagina.getByText('Portal de RH').waitFor(T)
+      await pagina.getByRole('img', { name: 'RH System' }).waitFor(T)
       await pagina.getByText(sessaoDeExemplo.usuario.nome).waitFor(T)
     },
   },
@@ -356,7 +356,7 @@ const PASSOS = [
     nome: 'recarrega a página e continua logado (renovação com o refresh guardado)',
     fazer: async () => {
       await pagina.reload()
-      await pagina.getByText('Portal de RH').waitFor(T)
+      await pagina.getByRole('img', { name: 'RH System' }).waitFor(T)
     },
   },
   {

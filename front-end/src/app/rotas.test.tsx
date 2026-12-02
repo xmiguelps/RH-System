@@ -132,7 +132,7 @@ describe('rotas', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Carregando')
     expect(screen.queryByRole('button', { name: 'Entrar' })).not.toBeInTheDocument()
     liberar()
-    expect(await screen.findByText('Portal de RH')).toBeInTheDocument()
+    expect(await screen.findByRole('img', { name: 'RH System' })).toBeInTheDocument()
   })
 
   it('com refresh guardado e a API fora do ar mostra "Não foi possível conectar" (sem mandar para a entrada) e "Tentar de novo" entra quando ela volta', async () => {
@@ -151,7 +151,7 @@ describe('rotas', () => {
     expect(localStorage.getItem('rh.refresh')).toBe('r-guardado')
     fora = false
     await userEvent.setup().click(screen.getByRole('button', { name: 'Tentar de novo' }))
-    expect(await screen.findByText('Portal de RH')).toBeInTheDocument()
+    expect(await screen.findByRole('img', { name: 'RH System' })).toBeInTheDocument()
   })
 
   it('sem VITE_VITRINE a rota /eu/vitrine nao existe (404)', async () => {
