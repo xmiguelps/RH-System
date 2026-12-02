@@ -19,7 +19,7 @@ export function MenuLateral({ caminhosExistentes }: { caminhosExistentes?: Reado
       data-rolagem="escura"
       className="flex h-screen w-menu shrink-0 flex-col border-r border-menu-borda bg-primaria text-menu-texto"
     >
-      <div className="px-6 pt-6 pb-4">
+      <div className="px-4 pt-5 pb-4">
         <Logo className="w-full" />
       </div>
       <nav aria-label="Menu principal" className="flex-1 overflow-y-auto px-[14px] pb-4">
