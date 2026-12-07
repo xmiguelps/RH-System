@@ -332,7 +332,7 @@ Nesta fatia não há rota nova: ela deixa o sistema **pronto para a banca**.
 2. **E-mails da demo:** o domínio padrão dos e-mails do seed (`rhsystem-demo.example`) não existe, então, com o envio ligado, o servidor de destino devolve. O padrão é **deixar o envio desligado**; se for ligar, escolha uma das três saídas do `LEIA-ME.md` do seed.
 3. **Decidido pelo dono em 2026-11-17: um passo a mais envia PDFs de exemplo pela API depois do seed.** O seed continua sem gravar holerite, atestado ou documento (dependem de arquivo no armazenamento); a ferramenta `back-end/tools/RHSystem.Demo.Exemplos` (passo 4 do `Banco de Dados/Demo/LEIA-ME.md`) manda o holerite mensal dos dois meses anteriores de cada pessoa ativa e um atestado, já validado, do Thiago. Os documentos pedidos pelo RH continuam ao vivo no roteiro.
 4. **A senha pública `Demo#RH2026`** só serve para a demo com dados fictícios; trocar antes de qualquer URL aberta.
-5. **Onde roda a demo:** local (compose, custo zero) ou no Azure (a Task 14 da fatia 0 ainda não foi feita; ver `custos-e-como-desligar.md`).
+5. **Onde roda a demo:** local (compose, custo zero) ou no Azure (a Task 14 da fatia 0 foi feita em 07/12/2026: ver `docs/azure/passo-a-passo.md` e `custos-e-como-desligar.md`).
 6. **Revisão dos scripts finais com o grupo:** o roadmap pede que os scripts finais sejam revisados com o grupo. O arquivo de procedures SQL recebido **não é aplicado como está** (contradizia o contrato): o dono decidiu em 2026-11-17 que eu o reescrevesse, e o resultado é o `V007` (28 procedures, testadas num MySQL 8.4; as decisões, o que a API faz a mais e os achados nos scripts `V001` a `V006` estão em `docs/procedures-v007.md`). A revisão do `V001` a `V007` com o grupo continua sendo do dono.
 
 ## Front-end
