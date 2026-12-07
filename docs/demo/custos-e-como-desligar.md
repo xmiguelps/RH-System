@@ -2,7 +2,7 @@
 
 **Este arquivo diz o que cada peça é, o que cobra mesmo parada e como desligar. Não traz preços.** Preço de nuvem muda e depende da região, do nível e da conta; calcule na **Calculadora de preços do Azure** com os níveis que você escolheu, e confira a **Cost Management** da assinatura depois de um dia de uso. Antes de criar qualquer recurso, **configure um orçamento com alerta** (Cost Management → Budgets) no valor que você aceita gastar: é a única proteção contra surpresa.
 
-> O deploy no Azure ainda **não foi feito** (é a Task 14 da fatia 0, um passo guiado do dono). O que está abaixo é a lista dos recursos que o sistema precisa, escrita a partir do código e do plano; quando o dono criar o ambiente, confira cada nome.
+> O deploy no Azure **foi feito e provado em 07/12/2026** (Task 14 da fatia 0); o roteiro com os comandos que realmente funcionaram, os nomes dos recursos e as particularidades da assinatura de estudante está em [`docs/azure/passo-a-passo.md`](../azure/passo-a-passo.md). A lista abaixo continua valendo; **os preços e o custo por dia estão no roteiro** (com o plano P0v3, cerca de US$ 2,7 por dia no total).
 
 ## O que o sistema precisa
 

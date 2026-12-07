@@ -6,3 +6,6 @@ dist/
 TestResults/
 *.user
 .env
+
+# Pacote do site para o Azure (gerado por deploy/azure/preparar-site.mjs)
+deploy/azure/.saida/
