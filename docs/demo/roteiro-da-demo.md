@@ -1,5 +1,7 @@
 # Roteiro da demo (banca do TCC)
 
+> **Versão de 6 minutos:** [`roteiro-6-minutos.md`](roteiro-6-minutos.md), com vídeo de ensaio. Este arquivo é a versão completa, de cerca de 15 minutos.
+
 Uma proposta de roteiro de **cerca de 15 minutos**, com o que dizer, onde clicar e o que deve acontecer. Os fluxos escolhidos são os do roadmap (login, bater ponto, importar planilha, pedir e aprovar férias) mais os que mostram o que o sistema tem de diferente: holerite, atestado, treinamento com certificado e o formulário de admissão. **Quais fluxos entram e o que mostrar como trabalhos futuros é decisão do dono:** corte o que não couber; cada passo é independente dos outros.
 
 **Nomes de menu e de botão.** Os rótulos abaixo seguem o desenho das telas e podem diferir um pouco do front pronto: confira no primeiro ensaio e ajuste o texto deste arquivo.
