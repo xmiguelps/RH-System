@@ -103,7 +103,7 @@ RNF = [
     ('RNF08', 'Usabilidade', 'Bater o ponto deve exigir um único toque. O menu lateral usa apenas ícones e mostra uma aba por vez, com o mesmo layout no celular e no computador.', 'Parcial',
      'Bater o ponto exige um único clique no botão da próxima batida. O menu lateral é de texto, agrupado por área e por perfil (não é só de ícones). A interface foi feita e testada para o navegador do computador.'),
     ('RNF09', 'Manutenibilidade', 'O front-end deve seguir o padrão MVVM com Riverpod, e o código deve ser versionado no GitHub com commits organizados por entrega.', 'Parcial',
-     'O front-end usa React com TanStack Query, organizado por funcionalidade (não MVVM com Riverpod). O código está no GitHub, em 34 pull requests, um por entrega.'),
+     'O front-end usa React com TanStack Query, organizado por funcionalidade (não MVVM com Riverpod). O código está no GitHub, em 37 pull requests, um por entrega.'),
     ('RNF10', 'Testes', 'As regras de negócio devem ser cobertas por testes unitários em xUnit, e os fluxos principais do app por testes de integração no Flutter.', 'Atendido com mudança',
      'xUnit no back-end (4.463 testes: 151 de domínio, 1.299 de aplicação e 3.013 de integração com MySQL real) e Vitest no front-end (1.270 testes). Não há testes em Flutter.'),
 ]
@@ -171,7 +171,7 @@ def construir(m, ctx):
         ['Testes automatizados', '4.463 no back-end (151 de domínio, 1.299 de aplicação e 3.013 de integração) e 1.270 no front-end; todos passando'],
         ['Casos de teste do capítulo 8', '13 de 13 executados no sistema real e aprovados (um deles só depois de corrigido um defeito encontrado na execução)'],
         ['Implantação', 'Ambiente de demonstração no Microsoft Azure (Espanha Central), publicado e verificado em 07/12/2026: API, site, banco MySQL, armazenamento de arquivos e envio de e-mails'],
-        ['Código-fonte', 'Repositório no GitHub, com 34 pull requests integrados à ramificação principal antes desta versão do documento'],
+        ['Código-fonte', 'Repositório no GitHub, com 37 pull requests integrados à ramificação principal antes desta versão do documento'],
     ], [4.2, 11.7], titulo='O projeto em números', tamanho=10)
     m.p('**O que foi implantado e o que não foi feito.** Em 07/12/2026 o sistema foi publicado em um ambiente de demonstração no Microsoft Azure (capítulo 5) e verificado lá (seção 8.5). Esse ambiente não é de produção: tem uma única instância, o banco não tem alta disponibilidade e a senha das contas de demonstração é pública. Os 13 casos de teste do capítulo 8 foram executados em ambiente local, com Docker. Também não foram desenvolvidos o aplicativo móvel, o ponto offline, o perfil Admin, o semáforo e a régua de advertências, o termômetro diário de clima e o alerta de horas extras. A situação de cada requisito original está na coluna “Situação” das tabelas do capítulo 2.')
 

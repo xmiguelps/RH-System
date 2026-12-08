@@ -151,6 +151,8 @@ def construir(m, ctx):
         ['API no ar', 'Requisição GET /health à API publicada', 'Respondeu 200 (“status ok”)'],
         ['Banco de dados', 'Consulta ao MySQL do Azure depois da primeira subida da API', 'Os 7 scripts (V001 a V007) foram aplicados pela própria API; 49 tabelas (as 48 do sistema e a de controle de versões), 36 gatilhos, 8 funções e 28 procedures; os 7 hashes gravados no banco são iguais aos dos arquivos do repositório'],
         ['Dados de demonstração e arquivos', 'Seed de demonstração (68 instruções SQL) e envio de 24 holerites e 1 atestado pela API', 'Concluídos sem erro; os arquivos foram gravados no armazenamento (Blob) do Azure'],
+        ['Tarefas agendadas', 'Consulta às tarefas do agendador (serviço em segundo plano) no banco do Azure', 'O agendador está rodando: as consolidações do banco de horas, as publicações de holerite e as limpezas aparecem como concluídas'],
+        ['Vídeo de treinamento', 'Treinamento de teste criado pela API, com um vídeo MP4 enviado ao armazenamento do Azure; abertura da tela como funcionário, no navegador', 'O vídeo carregou do armazenamento, tocou e não houve violação da política de segurança nem erro no console'],
         ['Segurança do site', 'Requisições ao site publicado', 'O HTTP é redirecionado para HTTPS; a resposta traz a política de segurança de conteúdo (CSP), HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy; uma rota do React responde 200 e um arquivo inexistente, 404'],
         ['CORS', 'Pedido de pré-verificação com a origem do site e com outra origem', 'Só a origem do site foi aceita'],
         ['Login', 'Entrada com a senha certa e com a errada', '200 e 401, respectivamente'],
