@@ -53,7 +53,14 @@ Com o B1 em vez do P0v3 o total seria cerca de US$ 1,0 por dia. O crédito da as
 - Login: 200 com a senha certa e 401 com a errada. O IP gravado no log de login é o público de quem chamou, não o do proxy (`ProxyReverso__ProxiesConfiaveis__0 = 169.254.0.0/16`).
 - Navegador (Edge, automatizado): entrar como funcionário, F5, fechar e reabrir sem deslogar, baixar um holerite (arquivo do Blob), sair, entrar como RH e abrir o painel; **0 violações de CSP, 0 erros de console, 0 respostas 4xx ou 5xx inesperadas**.
 - E-mail por SMTP do Gmail com senha de app: **25 e-mails enviados, 0 falhas** (24 de "holerite publicado" e 1 de redefinição de senha). O e-mail de redefinição chegou, com o link para o site do Azure, e as mensagens para as pessoas fictícias voltaram como falha de entrega (confirmado pelo dono do projeto).
+- **Agendador:** o serviço em segundo plano roda no ambiente publicado (Always On): 60 consolidações do banco de horas, 24 publicações de holerite e as limpezas e importações de feriados estão `CONCLUIDA` em `TAREFAS_AGENDADAS`.
+- **Vídeo por arquivo:** um treinamento de teste foi criado pela API, com um módulo de vídeo MP4 enviado ao Blob e publicado; como funcionário, no navegador, o vídeo carregou do Blob (`206 video/mp4`), tocou (4 s, 480×270) e **não houve violação de CSP nem erro de console**. É a prova de que o `media-src` com o endereço do Blob, montado por `preparar-site.mjs`, funciona no ambiente hospedado.
 - Tempo de resposta, de um computador em Santos para o servidor na Espanha: batida de ponto (`POST /api/eu/ponto/marcacoes`) em **675 ms** (uma medição); leitura do cartão do dia em 0,59 a 0,70 s (5 medições). Sem carga.
+
+## Observações
+
+- **Ruído no log da API:** o log do App Service tem muitas linhas `fail: Microsoft.EntityFrameworkCore.Database.Command` (`INSERT INTO TAREFAS_AGENDADAS`). Não são falhas: o agendador insere a tarefa e trata a chave de idempotência repetida (erro `1062`) como "já existe" (`Agendador.cs`); o Entity Framework só registra o erro nesse nível. Se atrapalhar a leitura dos logs, dá para subir o nível de log de `Microsoft.EntityFrameworkCore.Database.Command` para `None`.
+- **Limite de login:** várias chamadas de login seguidas, vindas do mesmo IP, esbarram nos 5 por minuto (`429`) e o formulário de entrar fica parado; é o comportamento esperado.
 
 ## Problemas encontrados
 
