@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:Arial,sans-serif}
+#alvo{display:inline-block;padding:12px;background:#fff}</style></head><body><div id="alvo"><pre class="mermaid">erDiagram
+    FORMULARIOS {
+        INT ID_FORMULARIO PK
+        INT ID_FUNCIONARIO_AUTOR FK
+    }
+    FORMULARIOS_CANDIDATOS {
+        INT ID_FORMULARIO_CANDIDATO PK
+        INT ID_FORMULARIO FK
+    }
+    FORMULARIOS_PERGUNTAS {
+        INT ID_FORMULARIO_PERGUNTA PK
+        INT ID_FORMULARIO FK
+    }
+    FORMULARIOS_PERGUNTAS_ALTERNATIVAS {
+        INT ID_ALTERNATIVA PK
+        INT ID_FORMULARIO_PERGUNTA FK
+    }
+    FORMULARIOS_RESPOSTAS {
+        INT ID_FORMULARIO_RESPOSTA PK
+        INT ID_FORMULARIO_PERGUNTA FK
+        INT ID_FORMULARIO FK
+        INT ID_FUNCIONARIO FK
+        INT ID_AVALIADO FK
+        INT ID_FORMULARIO_CANDIDATO FK
+        INT ID_ALTERNATIVA FK
+        BOOLEAN ANONIMO FK
+    }
+    FUNCIONARIOS {
+        INT ID_FUNCIONARIO PK
+    }
+    FORMULARIOS ||--o{ FORMULARIOS_CANDIDATOS : " "
+    FORMULARIOS ||--o{ FORMULARIOS_PERGUNTAS : " "
+    FORMULARIOS ||--o{ FORMULARIOS_RESPOSTAS : " "
+    FORMULARIOS_CANDIDATOS |o--o{ FORMULARIOS_RESPOSTAS : " "
+    FORMULARIOS_PERGUNTAS ||--o{ FORMULARIOS_PERGUNTAS_ALTERNATIVAS : " "
+    FORMULARIOS_PERGUNTAS ||--o{ FORMULARIOS_RESPOSTAS : " "
+    FORMULARIOS_PERGUNTAS_ALTERNATIVAS |o--o{ FORMULARIOS_RESPOSTAS : " "
+    FUNCIONARIOS |o--o{ FORMULARIOS : " "
+    FUNCIONARIOS |o--o{ FORMULARIOS_RESPOSTAS : " "</pre></div>
+<script src="../mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,theme:'neutral',er:{useMaxWidth:false,layoutDirection:'TB',minEntityWidth:100,fontSize:14,entityPadding:10}});
+mermaid.run().then(()=>{document.title='pronto'}).catch(e=>{document.title='erro: '+e});
+</script></body></html>

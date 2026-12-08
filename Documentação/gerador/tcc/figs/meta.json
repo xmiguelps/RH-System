@@ -1,0 +1,144 @@
+[
+ {
+  "n": 1,
+  "titulo": "Estrutura organizacional",
+  "tabelas": [
+   "CARGOS",
+   "NIVEIS_DE_ACESSO",
+   "SETORES",
+   "GESTORES",
+   "FUNCIONARIOS",
+   "FUNCIONARIOS_DETALHES",
+   "FUNCIONARIOS_DOCUMENTOS"
+  ],
+  "stubs": []
+ },
+ {
+  "n": 2,
+  "titulo": "Contas de acesso e cadastro complementar",
+  "tabelas": [
+   "USUARIOS",
+   "USUARIOS_TOKENS_SENHA",
+   "REFRESH_TOKENS",
+   "DEPENDENTES",
+   "DESLIGAMENTOS_AGENDADOS"
+  ],
+  "stubs": [
+   "FUNCIONARIOS",
+   "BENEFICIOS_FUNCIONARIOS"
+  ]
+ },
+ {
+  "n": 3,
+  "titulo": "Jornada de trabalho",
+  "tabelas": [
+   "PONTOS",
+   "PONTOS_MARCACOES",
+   "PONTOS_MANUTENCOES",
+   "PONTOS_MANUTENCOES_ITENS",
+   "BANCOS_HORAS"
+  ],
+  "stubs": [
+   "FUNCIONARIOS"
+  ]
+ },
+ {
+  "n": 4,
+  "titulo": "Férias, feriados e atestados",
+  "tabelas": [
+   "FERIAS",
+   "FERIADOS",
+   "ATESTADOS"
+  ],
+  "stubs": [
+   "FUNCIONARIOS",
+   "GESTORES"
+  ]
+ },
+ {
+  "n": 5,
+  "titulo": "Treinamentos e certificados",
+  "tabelas": [
+   "TREINAMENTOS",
+   "TREINAMENTOS_MODULOS",
+   "TREINAMENTOS_MODULOS_PROGRESSO",
+   "TREINAMENTOS_FUNCIONARIOS",
+   "TREINAMENTOS_CERTIFICADOS",
+   "TREINAMENTOS_PUBLICO"
+  ],
+  "stubs": [
+   "FUNCIONARIOS",
+   "SETORES"
+  ]
+ },
+ {
+  "n": 6,
+  "titulo": "Formulários: perguntas e respostas",
+  "tabelas": [
+   "FORMULARIOS",
+   "FORMULARIOS_PERGUNTAS",
+   "FORMULARIOS_PERGUNTAS_ALTERNATIVAS",
+   "FORMULARIOS_RESPOSTAS",
+   "FORMULARIOS_CANDIDATOS"
+  ],
+  "stubs": [
+   "FUNCIONARIOS"
+  ]
+ },
+ {
+  "n": 7,
+  "titulo": "Formulários: destinatários e participações",
+  "tabelas": [
+   "FORMULARIOS_DESTINATARIOS",
+   "FORMULARIOS_PARTICIPACOES"
+  ],
+  "stubs": [
+   "FORMULARIOS",
+   "FUNCIONARIOS",
+   "SETORES"
+  ]
+ },
+ {
+  "n": 8,
+  "titulo": "Benefícios e pagamento",
+  "tabelas": [
+   "BENEFICIOS",
+   "BENEFICIOS_FUNCIONARIOS",
+   "TRAJETOS_VALE_TRANSPORTE",
+   "PAGAMENTOS_EXCECOES",
+   "HOLERITES"
+  ],
+  "stubs": [
+   "FUNCIONARIOS"
+  ]
+ },
+ {
+  "n": 9,
+  "titulo": "Avisos e advertências",
+  "tabelas": [
+   "AVISOS",
+   "AVISOS_VISUALIZACOES",
+   "ADVERTENCIAS"
+  ],
+  "stubs": [
+   "FUNCIONARIOS",
+   "GESTORES"
+  ]
+ },
+ {
+  "n": 10,
+  "titulo": "Apoio e auditoria",
+  "tabelas": [
+   "AUDITORIA_EVENTOS",
+   "AUDITORIA_MUDANCAS",
+   "SEQUENCIAS",
+   "TAREFAS_AGENDADAS",
+   "FILA_EMAILS",
+   "IMPORTACOES",
+   "CONFIGURACOES_EMPRESA"
+  ],
+  "stubs": [
+   "FUNCIONARIOS"
+  ]
+ }
+]

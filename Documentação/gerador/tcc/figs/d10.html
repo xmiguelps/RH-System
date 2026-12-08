@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:Arial,sans-serif}
+#alvo{display:inline-block;padding:12px;background:#fff}</style></head><body><div id="alvo"><pre class="mermaid">erDiagram
+    direction LR
+    AUDITORIA_EVENTOS {
+        BIGINT ID_AUDITORIA_EVENTO PK
+        INT ID_FUNCIONARIO_ATOR FK
+    }
+    AUDITORIA_MUDANCAS {
+        BIGINT ID_AUDITORIA_MUDANCA PK
+        BIGINT ID_AUDITORIA_EVENTO FK
+    }
+    CONFIGURACOES_EMPRESA {
+        TINYINT ID_CONFIGURACAO_EMPRESA PK
+    }
+    FILA_EMAILS {
+        BIGINT ID_EMAIL PK
+        INT ID_FUNCIONARIO FK
+    }
+    FUNCIONARIOS {
+        INT ID_FUNCIONARIO PK
+    }
+    IMPORTACOES {
+        INT ID_IMPORTACAO PK
+        INT ID_FUNCIONARIO_RH FK
+    }
+    SEQUENCIAS {
+        VARCHAR_50 NOME PK
+    }
+    TAREFAS_AGENDADAS {
+        BIGINT ID_TAREFA PK
+    }
+    AUDITORIA_EVENTOS ||--o{ AUDITORIA_MUDANCAS : " "
+    FUNCIONARIOS |o--o{ AUDITORIA_EVENTOS : " "
+    FUNCIONARIOS |o--o{ FILA_EMAILS : " "
+    FUNCIONARIOS ||--o{ IMPORTACOES : " "</pre></div>
+<script src="../mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,theme:'neutral',er:{useMaxWidth:false,layoutDirection:'LR',minEntityWidth:100,fontSize:14,entityPadding:10}});
+mermaid.run().then(()=>{document.title='pronto'}).catch(e=>{document.title='erro: '+e});
+</script></body></html>
