@@ -76,4 +76,6 @@ Com o B1 em vez do P0v3 o total seria cerca de US$ 1,0 por dia. O crédito da as
 
 ## Estado do ambiente
 
-Ligado em 07/12/2026, gerando custo de cerca de US$ 2,7 por dia. **Deve ser apagado depois da conferência do documento do TCC e recriado no dia anterior à banca** (veja o passo 12 do roteiro). Quando for apagado, registre aqui a data.
+**Apagado em 07/12/2026, às 22:14** (`az group delete` nos grupos `rg-rhsystem-demo` e `rg-rhsystem-app`), a pedido do dono, depois do ensaio do roteiro de 6 minutos. Conferido: 0 grupos de recursos e 0 recursos na assinatura, então não há mais custo. Ficaram só o orçamento `orcamento-demo-rhsystem` (US$ 15 por mês, é da assinatura e não cobra) e o login do `az` foi encerrado neste computador. O banco, os arquivos e os segredos do ambiente deixaram de existir; a senha de aplicativo do Gmail deve ser apagada na conta do Google.
+
+**Para a banca:** recrie na véspera, seguindo [`passo-a-passo.md`](passo-a-passo.md) (o seed recria a demonstração em minutos), e grave de novo o vídeo de ensaio com `deploy/azure/gravar-roteiro.mjs` se quiser. Tente o plano B1 antes do P0v3 (US$ 1,0 por dia contra US$ 2,7).
