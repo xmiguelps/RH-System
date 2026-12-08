@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:Arial,sans-serif}
+#alvo{display:inline-block;padding:12px;background:#fff}</style></head><body><div id="alvo"><pre class="mermaid">erDiagram
+    direction LR
+    FUNCIONARIOS {
+        INT ID_FUNCIONARIO PK
+    }
+    SETORES {
+        INT ID_SETOR PK
+    }
+    TREINAMENTOS {
+        INT ID_TREINAMENTO PK
+    }
+    TREINAMENTOS_CERTIFICADOS {
+        INT ID_CERTIFICADO PK
+        INT ID_TREINAMENTO FK
+        INT ID_FUNCIONARIO FK
+    }
+    TREINAMENTOS_FUNCIONARIOS {
+        INT ID_TREINAMENTO_FUNCIONARIO PK
+        INT ID_TREINAMENTO FK
+        INT ID_FUNCIONARIO FK
+    }
+    TREINAMENTOS_MODULOS {
+        INT ID_MODULO PK
+        INT ID_TREINAMENTO FK
+    }
+    TREINAMENTOS_MODULOS_PROGRESSO {
+        INT ID_MODULO_PROGRESSO PK
+        INT ID_MODULO FK
+        INT ID_FUNCIONARIO FK
+    }
+    TREINAMENTOS_PUBLICO {
+        INT ID_TREINAMENTO_PUBLICO PK
+        INT ID_TREINAMENTO FK
+        INT ID_SETOR FK
+        INT ID_FUNCIONARIO FK
+    }
+    FUNCIONARIOS ||--o{ TREINAMENTOS_CERTIFICADOS : " "
+    FUNCIONARIOS ||--o{ TREINAMENTOS_FUNCIONARIOS : " "
+    FUNCIONARIOS ||--o{ TREINAMENTOS_MODULOS_PROGRESSO : " "
+    FUNCIONARIOS |o--o{ TREINAMENTOS_PUBLICO : " "
+    SETORES |o--o{ TREINAMENTOS_PUBLICO : " "
+    TREINAMENTOS ||--o{ TREINAMENTOS_CERTIFICADOS : " "
+    TREINAMENTOS ||--o{ TREINAMENTOS_FUNCIONARIOS : " "
+    TREINAMENTOS ||--o{ TREINAMENTOS_MODULOS : " "
+    TREINAMENTOS ||--o{ TREINAMENTOS_PUBLICO : " "
+    TREINAMENTOS_MODULOS ||--o{ TREINAMENTOS_MODULOS_PROGRESSO : " "</pre></div>
+<script src="../mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,theme:'neutral',er:{useMaxWidth:false,layoutDirection:'LR',minEntityWidth:100,fontSize:14,entityPadding:10}});
+mermaid.run().then(()=>{document.title='pronto'}).catch(e=>{document.title='erro: '+e});
+</script></body></html>

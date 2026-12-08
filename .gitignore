@@ -9,3 +9,9 @@ TestResults/
 
 # Pacote do site para o Azure (gerado por deploy/azure/preparar-site.mjs)
 deploy/azure/.saida/
+
+# Saidas geradas pelo gerador do TCC (Documentação/gerador)
+Documentação/gerador/doc/tmp/
+Documentação/gerador/doc/qa/
+Documentação/gerador/doc/TCC-corrigido*
+__pycache__/

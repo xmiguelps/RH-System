@@ -1,0 +1,3586 @@
+{
+ "esquema": {
+  "NIVEIS_DE_ACESSO": {
+   "colunas": [
+    {
+     "nome": "ID_NIVEL_ACESSO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "NOME_NIVEL_ACESSO",
+     "tipo": "VARCHAR(100)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DESCRICAO",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_NIVEL_ACESSO"
+   ],
+   "fks": [],
+   "unicas": [
+    "NOME_NIVEL_ACESSO"
+   ]
+  },
+  "CARGOS": {
+   "colunas": [
+    {
+     "nome": "ID_CARGO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "NOME_CARGO",
+     "tipo": "VARCHAR(100)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DESCRICAO",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CARGA_HORARIA",
+     "tipo": "DECIMAL(5,2)",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_CARGO"
+   ],
+   "fks": [],
+   "unicas": [
+    "NOME_CARGO"
+   ]
+  },
+  "FUNCIONARIOS": {
+   "colunas": [
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "NOME",
+     "tipo": "VARCHAR(150)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_NASCIMENTO",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_ADMISSAO",
+     "tipo": "DATE",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_DESLIGAMENTO",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ATIVO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "EMAIL_CORPORATIVO",
+     "tipo": "VARCHAR(150)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_CARGO",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_SETOR",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_GESTOR",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_NIVEL_ACESSO",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "MATRICULA",
+     "tipo": "VARCHAR(20)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "TIPO_CONTRATO",
+     "tipo": "VARCHAR(30)",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_FUNCIONARIO"
+   ],
+   "fks": [
+    [
+     "ID_CARGO",
+     "CARGOS",
+     "ID_CARGO"
+    ],
+    [
+     "ID_GESTOR",
+     "GESTORES",
+     "ID_GESTOR"
+    ],
+    [
+     "ID_NIVEL_ACESSO",
+     "NIVEIS_DE_ACESSO",
+     "ID_NIVEL_ACESSO"
+    ],
+    [
+     "ID_SETOR",
+     "SETORES",
+     "ID_SETOR"
+    ]
+   ],
+   "unicas": [
+    "EMAIL_CORPORATIVO",
+    "MATRICULA"
+   ]
+  },
+  "SETORES": {
+   "colunas": [
+    {
+     "nome": "ID_SETOR",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "NOME_SETOR",
+     "tipo": "VARCHAR(100)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DESCRICAO",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_GESTOR",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_SETOR"
+   ],
+   "fks": [
+    [
+     "ID_GESTOR",
+     "GESTORES",
+     "ID_GESTOR"
+    ]
+   ],
+   "unicas": [
+    "NOME_SETOR"
+   ]
+  },
+  "GESTORES": {
+   "colunas": [
+    {
+     "nome": "ID_GESTOR",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "APROVACAO_AUTOMATICA",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "APROVACAO_AUTOMATICA_ATE",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_GESTOR"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": [
+    "ID_FUNCIONARIO"
+   ]
+  },
+  "FUNCIONARIOS_DETALHES": {
+   "colunas": [
+    {
+     "nome": "ID_FUNCIONARIO_DETALHES",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "CPF",
+     "tipo": "CHAR(11)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "RG",
+     "tipo": "VARCHAR(20)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "RG_ORGAO_EMISSOR",
+     "tipo": "VARCHAR(20)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "EMAIL_PESSOAL",
+     "tipo": "VARCHAR(150)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "TELEFONE",
+     "tipo": "VARCHAR(30)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CEP",
+     "tipo": "CHAR(8)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "LOGRADOURO",
+     "tipo": "VARCHAR(150)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "NUMERO",
+     "tipo": "VARCHAR(10)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "COMPLEMENTO",
+     "tipo": "VARCHAR(100)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "BAIRRO",
+     "tipo": "VARCHAR(100)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CIDADE",
+     "tipo": "VARCHAR(100)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "UF",
+     "tipo": "CHAR(2)",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_FUNCIONARIO_DETALHES"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": [
+    "CPF",
+    "ID_FUNCIONARIO"
+   ]
+  },
+  "USUARIOS": {
+   "colunas": [
+    {
+     "nome": "ID_USUARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "SENHA",
+     "tipo": "VARCHAR(255)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ATIVO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_HORA_ULTIMO_LOGIN",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "SENHA_PROVISORIA",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_USUARIO"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": [
+    "ID_FUNCIONARIO"
+   ]
+  },
+  "AVISOS": {
+   "colunas": [
+    {
+     "nome": "ID_AVISO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "TITULO",
+     "tipo": "VARCHAR(200)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "CONTEUDO",
+     "tipo": "TEXT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_PUBLICACAO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_EXPIRACAO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "TIPO_AVISO",
+     "tipo": "VARCHAR(50)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "FIXADO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ENVIADO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_AVISO"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": []
+  },
+  "AVISOS_VISUALIZACOES": {
+   "colunas": [
+    {
+     "nome": "ID_AVISO_VISUALIZACAO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_AVISO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "VISUALIZADO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_VISUALIZACAO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_AVISO_VISUALIZACAO"
+   ],
+   "fks": [
+    [
+     "ID_AVISO",
+     "AVISOS",
+     "ID_AVISO"
+    ],
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": [
+    "ID_AVISO",
+    "ID_FUNCIONARIO"
+   ]
+  },
+  "PONTOS": {
+   "colunas": [
+    {
+     "nome": "ID_PONTO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA",
+     "tipo": "DATE",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "HORAS_TRABALHADAS",
+     "tipo": "DECIMAL(5,2)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CARGA_HORARIA",
+     "tipo": "DECIMAL(5,2)",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_PONTO"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": [
+    "DATA",
+    "ID_FUNCIONARIO"
+   ]
+  },
+  "PONTOS_MARCACOES": {
+   "colunas": [
+    {
+     "nome": "ID_MARCACAO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_PONTO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_HORA_MARCACAO",
+     "tipo": "DATETIME",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TIPO_MARCACAO",
+     "tipo": "VARCHAR(10)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ORIGEM",
+     "tipo": "VARCHAR(20)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_CORRECAO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_MARCACAO"
+   ],
+   "fks": [
+    [
+     "ID_PONTO",
+     "PONTOS",
+     "ID_PONTO"
+    ]
+   ],
+   "unicas": [
+    "DATA_HORA_MARCACAO",
+    "ID_MARCACAO",
+    "ID_PONTO"
+   ]
+  },
+  "PONTOS_MANUTENCOES": {
+   "colunas": [
+    {
+     "nome": "ID_MANUTENCAO_PONTO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_PONTO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_MARCACAO",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "JUSTIFICATIVA",
+     "tipo": "TEXT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_SOLICITACAO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "STATUS_SOLICITACAO",
+     "tipo": "VARCHAR(30)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_ANALISE",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_GESTOR",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "OBSERVACAO",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "RESULTADO_GESTOR",
+     "tipo": "VARCHAR(20)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_ETAPA_GESTOR",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ETAPA_GESTOR_AUTOMATICA",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO_RH",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_CONFIRMACAO_RH",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CHAVE_PENDENTE",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_MANUTENCAO_PONTO"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_FUNCIONARIO_RH",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_GESTOR",
+     "GESTORES",
+     "ID_GESTOR"
+    ],
+    [
+     "ID_MARCACAO, ID_PONTO",
+     "PONTOS_MARCACOES",
+     "ID_MARCACAO, ID_PONTO"
+    ],
+    [
+     "ID_PONTO",
+     "PONTOS",
+     "ID_PONTO"
+    ]
+   ],
+   "unicas": [
+    "CHAVE_PENDENTE",
+    "ID_MANUTENCAO_PONTO",
+    "ID_PONTO"
+   ]
+  },
+  "HOLERITES": {
+   "colunas": [
+    {
+     "nome": "ID_HOLERITE",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "MES",
+     "tipo": "TINYINT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ANO",
+     "tipo": "YEAR",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_PUBLICACAO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CAMINHO_ARQUIVO",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "TIPO_HOLERITE",
+     "tipo": "VARCHAR(20)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "VERSAO",
+     "tipo": "SMALLINT",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_HOLERITE"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": [
+    "ANO",
+    "ID_FUNCIONARIO",
+    "MES",
+    "TIPO_HOLERITE",
+    "VERSAO"
+   ]
+  },
+  "ADVERTENCIAS": {
+   "colunas": [
+    {
+     "nome": "ID_ADVERTENCIA",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_GESTOR",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_ADVERTENCIA",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "TIPO_ADVERTENCIA",
+     "tipo": "VARCHAR(50)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "MOTIVO",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DESCRICAO",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "STATUS_ADVERTENCIA",
+     "tipo": "VARCHAR(30)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_CIENCIA",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "TEXTO_CONTESTACAO",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_CONTESTACAO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO_RH",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_ADVERTENCIA"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_FUNCIONARIO_RH",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_GESTOR",
+     "GESTORES",
+     "ID_GESTOR"
+    ]
+   ],
+   "unicas": []
+  },
+  "BANCOS_HORAS": {
+   "colunas": [
+    {
+     "nome": "ID_BANCO_HORAS",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_LANCAMENTO",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "TIPO_LANCAMENTO",
+     "tipo": "VARCHAR(30)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "QUANTIDADE",
+     "tipo": "DECIMAL(8,2)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "OBSERVACAO",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DIA_REFERENCIA",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_BANCO_HORAS"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": [
+    "DIA_REFERENCIA",
+    "ID_FUNCIONARIO"
+   ]
+  },
+  "TREINAMENTOS": {
+   "colunas": [
+    {
+     "nome": "ID_TREINAMENTO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "TITULO",
+     "tipo": "VARCHAR(200)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DESCRICAO",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "TIPO_TREINAMENTO",
+     "tipo": "VARCHAR(50)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_INICIO",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_FIM",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "OBRIGATORIO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "PUBLICADO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "PUBLICO",
+     "tipo": "VARCHAR(10)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "EMITE_CERTIFICADO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "INCLUI_ADMITIDOS",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "AVISA_POR_EMAIL",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "LEMBRA_ANTES_DO_FIM",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ENCERRADO_EM",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_TREINAMENTO"
+   ],
+   "fks": [],
+   "unicas": []
+  },
+  "TREINAMENTOS_FUNCIONARIOS": {
+   "colunas": [
+    {
+     "nome": "ID_TREINAMENTO_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_TREINAMENTO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "STATUS_TREINAMENTO",
+     "tipo": "VARCHAR(30)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_INICIO",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_CONCLUSAO",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "NOTA",
+     "tipo": "DECIMAL(5,2)",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_TREINAMENTO_FUNCIONARIO"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_TREINAMENTO",
+     "TREINAMENTOS",
+     "ID_TREINAMENTO"
+    ]
+   ],
+   "unicas": [
+    "ID_FUNCIONARIO",
+    "ID_TREINAMENTO"
+   ]
+  },
+  "TREINAMENTOS_CERTIFICADOS": {
+   "colunas": [
+    {
+     "nome": "ID_CERTIFICADO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_TREINAMENTO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_EMISSAO",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CODIGO_VALIDACAO",
+     "tipo": "VARCHAR(100)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CAMINHO_ARQUIVO",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_CERTIFICADO"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_TREINAMENTO",
+     "TREINAMENTOS",
+     "ID_TREINAMENTO"
+    ]
+   ],
+   "unicas": [
+    "CODIGO_VALIDACAO",
+    "ID_FUNCIONARIO",
+    "ID_TREINAMENTO"
+   ]
+  },
+  "FORMULARIOS": {
+   "colunas": [
+    {
+     "nome": "ID_FORMULARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "TITULO",
+     "tipo": "VARCHAR(200)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DESCRICAO",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "TIPO_FORMULARIO",
+     "tipo": "VARCHAR(50)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO_AUTOR",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_CRIACAO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ATIVO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "SENTIDO_AVALIACAO",
+     "tipo": "VARCHAR(30)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "PUBLICO",
+     "tipo": "VARCHAR(10)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_PUBLICACAO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_ENCERRAMENTO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_PRAZO",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ANONIMO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "RECORRENCIA_INTERVALO",
+     "tipo": "SMALLINT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "RECORRENCIA_UNIDADE",
+     "tipo": "VARCHAR(10)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "PROXIMA_REABERTURA",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "RECORRENCIA_ATE",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "LINK_PUBLICO_CODIGO",
+     "tipo": "VARCHAR(64)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "LINK_PUBLICO_VALIDO_ATE",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "LINK_PUBLICO_LIMITE_RESPOSTAS",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "LEMBRETE_AUTOMATICO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_FORMULARIO"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO_AUTOR",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": [
+    "ANONIMO",
+    "ID_FORMULARIO",
+    "LINK_PUBLICO_CODIGO"
+   ]
+  },
+  "FORMULARIOS_PERGUNTAS": {
+   "colunas": [
+    {
+     "nome": "ID_FORMULARIO_PERGUNTA",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FORMULARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TEXTO_PERGUNTA",
+     "tipo": "TEXT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TIPO_RESPOSTA",
+     "tipo": "VARCHAR(50)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ORDEM",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "OBRIGATORIA",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_FORMULARIO_PERGUNTA"
+   ],
+   "fks": [
+    [
+     "ID_FORMULARIO",
+     "FORMULARIOS",
+     "ID_FORMULARIO"
+    ]
+   ],
+   "unicas": [
+    "ID_FORMULARIO",
+    "ID_FORMULARIO_PERGUNTA",
+    "ORDEM"
+   ]
+  },
+  "FORMULARIOS_RESPOSTAS": {
+   "colunas": [
+    {
+     "nome": "ID_FORMULARIO_RESPOSTA",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FORMULARIO_PERGUNTA",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FORMULARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "RESPOSTA",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_RESPOSTA",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_AVALIADO",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_FORMULARIO_CANDIDATO",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_ALTERNATIVA",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ANONIMO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "CAMINHO_ARQUIVO",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "NOME_ARQUIVO_ORIGINAL",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_FORMULARIO_RESPOSTA"
+   ],
+   "fks": [
+    [
+     "ID_ALTERNATIVA, ID_FORMULARIO_PERGUNTA",
+     "FORMULARIOS_PERGUNTAS_ALTERNATIVAS",
+     "ID_ALTERNATIVA, ID_FORMULARIO_PERGUNTA"
+    ],
+    [
+     "ID_AVALIADO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_FORMULARIO, ANONIMO",
+     "FORMULARIOS",
+     "ID_FORMULARIO, ANONIMO"
+    ],
+    [
+     "ID_FORMULARIO_CANDIDATO, ID_FORMULARIO",
+     "FORMULARIOS_CANDIDATOS",
+     "ID_FORMULARIO_CANDIDATO, ID_FORMULARIO"
+    ],
+    [
+     "ID_FORMULARIO_PERGUNTA, ID_FORMULARIO",
+     "FORMULARIOS_PERGUNTAS",
+     "ID_FORMULARIO_PERGUNTA, ID_FORMULARIO"
+    ],
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": []
+  },
+  "BENEFICIOS": {
+   "colunas": [
+    {
+     "nome": "ID_BENEFICIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "NOME_BENEFICIO",
+     "tipo": "VARCHAR(100)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DESCRICAO",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "OPCIONAL",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ACEITA_DEPENDENTES",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ACEITA_TRAJETO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_BENEFICIO"
+   ],
+   "fks": [],
+   "unicas": [
+    "NOME_BENEFICIO"
+   ]
+  },
+  "BENEFICIOS_FUNCIONARIOS": {
+   "colunas": [
+    {
+     "nome": "ID_BENEFICIO_FUNCIONARIOS",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_BENEFICIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "BENEFICIO_ATIVO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "STATUS_PEDIDO",
+     "tipo": "VARCHAR(20)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_PEDIDO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_INICIO_DESEJADA",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "AUTORIZA_DESCONTO_FOLHA",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO_RH",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_RESPOSTA",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "MOTIVO_RECUSA",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_BENEFICIO_FUNCIONARIOS"
+   ],
+   "fks": [
+    [
+     "ID_BENEFICIO",
+     "BENEFICIOS",
+     "ID_BENEFICIO"
+    ],
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_FUNCIONARIO_RH",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": [
+    "ID_BENEFICIO",
+    "ID_FUNCIONARIO"
+   ]
+  },
+  "FERIAS": {
+   "colunas": [
+    {
+     "nome": "ID_FERIAS",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_INICIO_PERIODO_AQUISITIVO",
+     "tipo": "DATE",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_FIM_PERIODO_AQUISITIVO",
+     "tipo": "DATE",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_INICIO",
+     "tipo": "DATE",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_FIM",
+     "tipo": "DATE",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ABONO_PECUNIARIO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DIAS_ABONO",
+     "tipo": "TINYINT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "STATUS_FERIAS",
+     "tipo": "VARCHAR(30)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_SOLICITACAO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_ANALISE",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_GESTOR",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "OBSERVACAO",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "RESULTADO_GESTOR",
+     "tipo": "VARCHAR(20)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_ETAPA_GESTOR",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ETAPA_GESTOR_AUTOMATICA",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO_RH",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_CONFIRMACAO_RH",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ADIANTAR_13_SALARIO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "SUGESTAO_DATA_INICIO",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "SUGESTAO_DATA_FIM",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "RESPOSTA_SUGESTAO",
+     "tipo": "VARCHAR(10)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_RESPOSTA_SUGESTAO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "MOTIVO_RECUSA",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_FERIAS"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_FUNCIONARIO_RH",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_GESTOR",
+     "GESTORES",
+     "ID_GESTOR"
+    ]
+   ],
+   "unicas": []
+  },
+  "FERIADOS": {
+   "colunas": [
+    {
+     "nome": "ID_FERIADO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "NOME_FERIADO",
+     "tipo": "VARCHAR(100)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_FERIADO",
+     "tipo": "DATE",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TIPO_FERIADO",
+     "tipo": "VARCHAR(30)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "UF",
+     "tipo": "CHAR(2)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "MUNICIPIO",
+     "tipo": "VARCHAR(100)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ATIVO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DESCRICAO",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "REPETE_TODO_ANO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_FERIADO"
+   ],
+   "fks": [],
+   "unicas": [
+    "DATA_FERIADO",
+    "NOME_FERIADO"
+   ]
+  },
+  "CONFIGURACOES_EMPRESA": {
+   "colunas": [
+    {
+     "nome": "ID_CONFIGURACAO_EMPRESA",
+     "tipo": "TINYINT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "NOME_EMPRESA",
+     "tipo": "VARCHAR(150)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "UF",
+     "tipo": "CHAR(2)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "MUNICIPIO",
+     "tipo": "VARCHAR(100)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "HORARIO_ENTRADA",
+     "tipo": "TIME",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "HORARIO_SAIDA",
+     "tipo": "TIME",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TOLERANCIA_ATRASO_MINUTOS",
+     "tipo": "SMALLINT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DIA_PAGAMENTO",
+     "tipo": "TINYINT",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_CONFIGURACAO_EMPRESA"
+   ],
+   "fks": [],
+   "unicas": []
+  },
+  "PONTOS_MANUTENCOES_ITENS": {
+   "colunas": [
+    {
+     "nome": "ID_MANUTENCAO_PONTO_ITEM",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_MANUTENCAO_PONTO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_PONTO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_MARCACAO",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_HORA_PROPOSTA",
+     "tipo": "DATETIME",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TIPO_MARCACAO",
+     "tipo": "VARCHAR(10)",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_MANUTENCAO_PONTO_ITEM"
+   ],
+   "fks": [
+    [
+     "ID_MANUTENCAO_PONTO, ID_PONTO",
+     "PONTOS_MANUTENCOES",
+     "ID_MANUTENCAO_PONTO, ID_PONTO"
+    ],
+    [
+     "ID_MARCACAO, ID_PONTO",
+     "PONTOS_MARCACOES",
+     "ID_MARCACAO, ID_PONTO"
+    ]
+   ],
+   "unicas": [
+    "DATA_HORA_PROPOSTA",
+    "ID_MANUTENCAO_PONTO"
+   ]
+  },
+  "FORMULARIOS_PERGUNTAS_ALTERNATIVAS": {
+   "colunas": [
+    {
+     "nome": "ID_ALTERNATIVA",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FORMULARIO_PERGUNTA",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TEXTO_ALTERNATIVA",
+     "tipo": "VARCHAR(255)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ORDEM",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_ALTERNATIVA"
+   ],
+   "fks": [
+    [
+     "ID_FORMULARIO_PERGUNTA",
+     "FORMULARIOS_PERGUNTAS",
+     "ID_FORMULARIO_PERGUNTA"
+    ]
+   ],
+   "unicas": [
+    "ID_ALTERNATIVA",
+    "ID_FORMULARIO_PERGUNTA",
+    "ORDEM"
+   ]
+  },
+  "FORMULARIOS_CANDIDATOS": {
+   "colunas": [
+    {
+     "nome": "ID_FORMULARIO_CANDIDATO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FORMULARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "NOME",
+     "tipo": "VARCHAR(150)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "EMAIL",
+     "tipo": "VARCHAR(150)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TELEFONE",
+     "tipo": "VARCHAR(30)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CAMINHO_CURRICULO",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_CADASTRO",
+     "tipo": "DATETIME",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_FORMULARIO_CANDIDATO"
+   ],
+   "fks": [
+    [
+     "ID_FORMULARIO",
+     "FORMULARIOS",
+     "ID_FORMULARIO"
+    ]
+   ],
+   "unicas": [
+    "EMAIL",
+    "ID_FORMULARIO",
+    "ID_FORMULARIO_CANDIDATO"
+   ]
+  },
+  "FORMULARIOS_DESTINATARIOS": {
+   "colunas": [
+    {
+     "nome": "ID_FORMULARIO_DESTINATARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FORMULARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_SETOR",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_AVALIADO",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CHAVE_DESTINO",
+     "tipo": "VARCHAR(40)",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_FORMULARIO_DESTINATARIO"
+   ],
+   "fks": [
+    [
+     "ID_AVALIADO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_FORMULARIO",
+     "FORMULARIOS",
+     "ID_FORMULARIO"
+    ],
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_SETOR",
+     "SETORES",
+     "ID_SETOR"
+    ]
+   ],
+   "unicas": [
+    "CHAVE_DESTINO",
+    "ID_FORMULARIO"
+   ]
+  },
+  "FORMULARIOS_PARTICIPACOES": {
+   "colunas": [
+    {
+     "nome": "ID_PARTICIPACAO",
+     "tipo": "CHAR(36)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FORMULARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_AVALIADO",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CHAVE_AVALIADO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_PARTICIPACAO"
+   ],
+   "fks": [
+    [
+     "ID_AVALIADO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_FORMULARIO",
+     "FORMULARIOS",
+     "ID_FORMULARIO"
+    ],
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": [
+    "CHAVE_AVALIADO",
+    "ID_FORMULARIO",
+    "ID_FUNCIONARIO"
+   ]
+  },
+  "FUNCIONARIOS_DOCUMENTOS": {
+   "colunas": [
+    {
+     "nome": "ID_FUNCIONARIO_DOCUMENTO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TIPO_DOCUMENTO",
+     "tipo": "VARCHAR(50)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DESCRICAO",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_VALIDADE",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "STATUS_DOCUMENTO",
+     "tipo": "VARCHAR(10)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "CAMINHO_ARQUIVO",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "NOME_ARQUIVO_ORIGINAL",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_PEDIDO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_ENVIO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_CADASTRO",
+     "tipo": "DATETIME",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_FUNCIONARIO_DOCUMENTO"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": []
+  },
+  "ATESTADOS": {
+   "colunas": [
+    {
+     "nome": "ID_ATESTADO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_INICIO",
+     "tipo": "DATE",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_FIM",
+     "tipo": "DATE",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "HORA_INICIO",
+     "tipo": "TIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "HORA_FIM",
+     "tipo": "TIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CAMINHO_ARQUIVO",
+     "tipo": "VARCHAR(255)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "NOME_ARQUIVO_ORIGINAL",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "STATUS_ATESTADO",
+     "tipo": "VARCHAR(10)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO_RH",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_DECISAO",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "MOTIVO_RECUSA",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_ENVIO",
+     "tipo": "DATETIME",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_ATESTADO"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_FUNCIONARIO_RH",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": []
+  },
+  "DEPENDENTES": {
+   "colunas": [
+    {
+     "nome": "ID_DEPENDENTE",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_BENEFICIO_FUNCIONARIOS",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "NOME",
+     "tipo": "VARCHAR(150)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "PARENTESCO",
+     "tipo": "VARCHAR(30)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_NASCIMENTO",
+     "tipo": "DATE",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "STATUS_PEDIDO",
+     "tipo": "VARCHAR(20)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_PEDIDO",
+     "tipo": "DATETIME",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO_RH",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_RESPOSTA",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "MOTIVO_RECUSA",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_DEPENDENTE"
+   ],
+   "fks": [
+    [
+     "ID_BENEFICIO_FUNCIONARIOS",
+     "BENEFICIOS_FUNCIONARIOS",
+     "ID_BENEFICIO_FUNCIONARIOS"
+    ],
+    [
+     "ID_FUNCIONARIO_RH",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": []
+  },
+  "TRAJETOS_VALE_TRANSPORTE": {
+   "colunas": [
+    {
+     "nome": "ID_TRAJETO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_BENEFICIO_FUNCIONARIOS",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ORIGEM",
+     "tipo": "VARCHAR(200)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DESTINO",
+     "tipo": "VARCHAR(200)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "LINHAS_MEIOS",
+     "tipo": "VARCHAR(255)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "STATUS_PEDIDO",
+     "tipo": "VARCHAR(20)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_PEDIDO",
+     "tipo": "DATETIME",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO_RH",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DATA_RESPOSTA",
+     "tipo": "DATETIME",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "MOTIVO_RECUSA",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_TRAJETO"
+   ],
+   "fks": [
+    [
+     "ID_BENEFICIO_FUNCIONARIOS",
+     "BENEFICIOS_FUNCIONARIOS",
+     "ID_BENEFICIO_FUNCIONARIOS"
+    ],
+    [
+     "ID_FUNCIONARIO_RH",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": []
+  },
+  "TREINAMENTOS_MODULOS": {
+   "colunas": [
+    {
+     "nome": "ID_MODULO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_TREINAMENTO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ORDEM",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TITULO",
+     "tipo": "VARCHAR(200)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TIPO_MODULO",
+     "tipo": "VARCHAR(10)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DURACAO_MINUTOS",
+     "tipo": "SMALLINT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "URL_EXTERNA",
+     "tipo": "VARCHAR(500)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CAMINHO_ARQUIVO",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CONTEUDO_TEXTO",
+     "tipo": "MEDIUMTEXT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "NOME_ARQUIVO_ORIGINAL",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_MODULO"
+   ],
+   "fks": [
+    [
+     "ID_TREINAMENTO",
+     "TREINAMENTOS",
+     "ID_TREINAMENTO"
+    ]
+   ],
+   "unicas": [
+    "ID_TREINAMENTO",
+    "ORDEM"
+   ]
+  },
+  "TREINAMENTOS_MODULOS_PROGRESSO": {
+   "colunas": [
+    {
+     "nome": "ID_MODULO_PROGRESSO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_MODULO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_CONCLUSAO",
+     "tipo": "DATETIME",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_MODULO_PROGRESSO"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_MODULO",
+     "TREINAMENTOS_MODULOS",
+     "ID_MODULO"
+    ]
+   ],
+   "unicas": [
+    "ID_FUNCIONARIO",
+    "ID_MODULO"
+   ]
+  },
+  "PAGAMENTOS_EXCECOES": {
+   "colunas": [
+    {
+     "nome": "ID_PAGAMENTO_EXCECAO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ANO",
+     "tipo": "YEAR",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "MES",
+     "tipo": "TINYINT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DATA_PAGAMENTO",
+     "tipo": "DATE",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_PAGAMENTO_EXCECAO"
+   ],
+   "fks": [],
+   "unicas": [
+    "ANO",
+    "MES"
+   ]
+  },
+  "TREINAMENTOS_PUBLICO": {
+   "colunas": [
+    {
+     "nome": "ID_TREINAMENTO_PUBLICO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_TREINAMENTO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_SETOR",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CHAVE_DESTINO",
+     "tipo": "VARCHAR(30)",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_TREINAMENTO_PUBLICO"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ],
+    [
+     "ID_SETOR",
+     "SETORES",
+     "ID_SETOR"
+    ],
+    [
+     "ID_TREINAMENTO",
+     "TREINAMENTOS",
+     "ID_TREINAMENTO"
+    ]
+   ],
+   "unicas": [
+    "CHAVE_DESTINO",
+    "ID_TREINAMENTO"
+   ]
+  },
+  "SEQUENCIAS": {
+   "colunas": [
+    {
+     "nome": "NOME",
+     "tipo": "VARCHAR(50)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ULTIMO_VALOR",
+     "tipo": "BIGINT",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "NOME"
+   ],
+   "fks": [],
+   "unicas": []
+  },
+  "USUARIOS_TOKENS_SENHA": {
+   "colunas": [
+    {
+     "nome": "ID_USUARIO_TOKEN_SENHA",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_USUARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TIPO",
+     "tipo": "VARCHAR(12)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TOKEN_HASH",
+     "tipo": "CHAR(64)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "CRIADO_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "EXPIRA_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "USADO_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "INVALIDADO_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "EM_ABERTO",
+     "tipo": "TINYINT",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_USUARIO_TOKEN_SENHA"
+   ],
+   "fks": [
+    [
+     "ID_USUARIO",
+     "USUARIOS",
+     "ID_USUARIO"
+    ]
+   ],
+   "unicas": [
+    "EM_ABERTO",
+    "ID_USUARIO",
+    "TIPO",
+    "TOKEN_HASH"
+   ]
+  },
+  "DESLIGAMENTOS_AGENDADOS": {
+   "colunas": [
+    {
+     "nome": "ID_DESLIGAMENTO_AGENDADO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ULTIMO_DIA_TRABALHO",
+     "tipo": "DATE",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "SITUACAO",
+     "tipo": "VARCHAR(10)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "CRIADO_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "EFETIVADO_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CANCELADO_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "REVERTIDO_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "VIGENTE",
+     "tipo": "TINYINT",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_DESLIGAMENTO_AGENDADO"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": [
+    "ID_FUNCIONARIO",
+    "VIGENTE"
+   ]
+  },
+  "FILA_EMAILS": {
+   "colunas": [
+    {
+     "nome": "ID_EMAIL",
+     "tipo": "BIGINT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "TIPO",
+     "tipo": "VARCHAR(40)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "CHAVE_IDEMPOTENCIA",
+     "tipo": "VARCHAR(190)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "REFERENCIA_ID",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DESTINATARIO_EMAIL",
+     "tipo": "VARCHAR(150)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "SIGILOSO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "CARGA",
+     "tipo": "JSON",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "SITUACAO",
+     "tipo": "VARCHAR(10)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TENTATIVAS",
+     "tipo": "SMALLINT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "PROXIMA_TENTATIVA_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "RESERVADO_ATE",
+     "tipo": "DATETIME(6)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ULTIMO_ERRO",
+     "tipo": "VARCHAR(500)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CRIADO_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ENVIADO_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_EMAIL"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": [
+    "CHAVE_IDEMPOTENCIA"
+   ]
+  },
+  "TAREFAS_AGENDADAS": {
+   "colunas": [
+    {
+     "nome": "ID_TAREFA",
+     "tipo": "BIGINT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "TIPO",
+     "tipo": "VARCHAR(50)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "CHAVE_IDEMPOTENCIA",
+     "tipo": "VARCHAR(190)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "REFERENCIA_ID",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "DIA_REFERENCIA",
+     "tipo": "DATE",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "PARAMETROS",
+     "tipo": "JSON",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "SITUACAO",
+     "tipo": "VARCHAR(12)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "EXECUTAR_APOS",
+     "tipo": "DATETIME(6)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TENTATIVAS",
+     "tipo": "SMALLINT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "RESERVADA_ATE",
+     "tipo": "DATETIME(6)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ULTIMA_TENTATIVA_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CONCLUIDA_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ULTIMO_ERRO",
+     "tipo": "VARCHAR(500)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CRIADA_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_TAREFA"
+   ],
+   "fks": [],
+   "unicas": [
+    "CHAVE_IDEMPOTENCIA"
+   ]
+  },
+  "AUDITORIA_EVENTOS": {
+   "colunas": [
+    {
+     "nome": "ID_AUDITORIA_EVENTO",
+     "tipo": "BIGINT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "QUANDO",
+     "tipo": "DATETIME(6)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ATOR_TIPO",
+     "tipo": "VARCHAR(7)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ID_FUNCIONARIO_ATOR",
+     "tipo": "INT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ATOR_NOME",
+     "tipo": "VARCHAR(150)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ATOR_PERFIL",
+     "tipo": "VARCHAR(12)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "AREA",
+     "tipo": "VARCHAR(20)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ACAO",
+     "tipo": "VARCHAR(20)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "DESCRICAO",
+     "tipo": "VARCHAR(500)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "REGISTRO_AFETADO",
+     "tipo": "VARCHAR(255)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ENTIDADE",
+     "tipo": "VARCHAR(50)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "ID_REGISTRO",
+     "tipo": "BIGINT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CANAL",
+     "tipo": "VARCHAR(7)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "IP",
+     "tipo": "VARCHAR(45)",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_AUDITORIA_EVENTO"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO_ATOR",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": []
+  },
+  "AUDITORIA_MUDANCAS": {
+   "colunas": [
+    {
+     "nome": "ID_AUDITORIA_MUDANCA",
+     "tipo": "BIGINT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_AUDITORIA_EVENTO",
+     "tipo": "BIGINT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "ORDEM",
+     "tipo": "SMALLINT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "CAMPO",
+     "tipo": "VARCHAR(100)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "VALOR_ANTES",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "VALOR_DEPOIS",
+     "tipo": "TEXT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "VALOR_OCULTO",
+     "tipo": "BOOLEAN",
+     "nulo": false,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_AUDITORIA_MUDANCA"
+   ],
+   "fks": [
+    [
+     "ID_AUDITORIA_EVENTO",
+     "AUDITORIA_EVENTOS",
+     "ID_AUDITORIA_EVENTO"
+    ]
+   ],
+   "unicas": [
+    "ID_AUDITORIA_EVENTO",
+    "ORDEM"
+   ]
+  },
+  "IMPORTACOES": {
+   "colunas": [
+    {
+     "nome": "ID_IMPORTACAO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_FUNCIONARIO_RH",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "NOME_ARQUIVO",
+     "tipo": "VARCHAR(255)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "SITUACAO",
+     "tipo": "VARCHAR(10)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TOTAL_LINHAS",
+     "tipo": "SMALLINT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "LINHAS_VALIDAS",
+     "tipo": "SMALLINT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "LINHAS_COM_ERRO",
+     "tipo": "SMALLINT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "CRIADA_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "EXPIRA_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "CAMINHO_ARQUIVO",
+     "tipo": "VARCHAR(255)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "PREVIA",
+     "tipo": "JSON",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CONFIRMADA_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "TOTAL_CRIADOS",
+     "tipo": "SMALLINT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "CONVITES_ENVIADOS",
+     "tipo": "SMALLINT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "INCLUIDOS_NO_ONBOARDING",
+     "tipo": "SMALLINT",
+     "nulo": true,
+     "auto": false
+    },
+    {
+     "nome": "INCLUIDOS_NO_FORMULARIO_ADMISSAO",
+     "tipo": "SMALLINT",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_IMPORTACAO"
+   ],
+   "fks": [
+    [
+     "ID_FUNCIONARIO_RH",
+     "FUNCIONARIOS",
+     "ID_FUNCIONARIO"
+    ]
+   ],
+   "unicas": []
+  },
+  "REFRESH_TOKENS": {
+   "colunas": [
+    {
+     "nome": "ID_REFRESH_TOKEN",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": true
+    },
+    {
+     "nome": "ID_USUARIO",
+     "tipo": "INT",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "TOKEN_HASH",
+     "tipo": "CHAR(64)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "CRIADO_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "EXPIRA_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": false,
+     "auto": false
+    },
+    {
+     "nome": "REVOGADO_EM",
+     "tipo": "DATETIME(6)",
+     "nulo": true,
+     "auto": false
+    }
+   ],
+   "pks": [
+    "ID_REFRESH_TOKEN"
+   ],
+   "fks": [
+    [
+     "ID_USUARIO",
+     "USUARIOS",
+     "ID_USUARIO"
+    ]
+   ],
+   "unicas": [
+    "TOKEN_HASH"
+   ]
+  }
+ },
+ "modulos": [
+  [
+   "Estrutura organizacional e acesso",
+   [
+    "CARGOS",
+    "SETORES",
+    "GESTORES",
+    "NIVEIS_DE_ACESSO",
+    "FUNCIONARIOS",
+    "FUNCIONARIOS_DETALHES",
+    "FUNCIONARIOS_DOCUMENTOS",
+    "DEPENDENTES",
+    "DESLIGAMENTOS_AGENDADOS",
+    "USUARIOS",
+    "USUARIOS_TOKENS_SENHA",
+    "REFRESH_TOKENS"
+   ]
+  ],
+  [
+   "Jornada, férias e ausências",
+   [
+    "PONTOS",
+    "PONTOS_MARCACOES",
+    "PONTOS_MANUTENCOES",
+    "PONTOS_MANUTENCOES_ITENS",
+    "BANCOS_HORAS",
+    "FERIADOS",
+    "FERIAS",
+    "ATESTADOS"
+   ]
+  ],
+  [
+   "Treinamentos e certificados",
+   [
+    "TREINAMENTOS",
+    "TREINAMENTOS_MODULOS",
+    "TREINAMENTOS_MODULOS_PROGRESSO",
+    "TREINAMENTOS_FUNCIONARIOS",
+    "TREINAMENTOS_CERTIFICADOS",
+    "TREINAMENTOS_PUBLICO"
+   ]
+  ],
+  [
+   "Formulários",
+   [
+    "FORMULARIOS",
+    "FORMULARIOS_PERGUNTAS",
+    "FORMULARIOS_PERGUNTAS_ALTERNATIVAS",
+    "FORMULARIOS_RESPOSTAS",
+    "FORMULARIOS_PARTICIPACOES",
+    "FORMULARIOS_DESTINATARIOS",
+    "FORMULARIOS_CANDIDATOS"
+   ]
+  ],
+  [
+   "Benefícios, pagamento, comunicação e advertências",
+   [
+    "BENEFICIOS",
+    "BENEFICIOS_FUNCIONARIOS",
+    "TRAJETOS_VALE_TRANSPORTE",
+    "PAGAMENTOS_EXCECOES",
+    "HOLERITES",
+    "AVISOS",
+    "AVISOS_VISUALIZACOES",
+    "ADVERTENCIAS"
+   ]
+  ],
+  [
+   "Apoio e auditoria",
+   [
+    "AUDITORIA_EVENTOS",
+    "AUDITORIA_MUDANCAS",
+    "SEQUENCIAS",
+    "TAREFAS_AGENDADAS",
+    "FILA_EMAILS",
+    "IMPORTACOES",
+    "CONFIGURACOES_EMPRESA"
+   ]
+  ]
+ ]
+}

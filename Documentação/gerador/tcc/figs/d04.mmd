@@ -1,0 +1,26 @@
+erDiagram
+    ATESTADOS {
+        INT ID_ATESTADO PK
+        INT ID_FUNCIONARIO FK
+        INT ID_FUNCIONARIO_RH FK
+    }
+    FERIADOS {
+        INT ID_FERIADO PK
+    }
+    FERIAS {
+        INT ID_FERIAS PK
+        INT ID_FUNCIONARIO FK
+        INT ID_GESTOR FK
+        INT ID_FUNCIONARIO_RH FK
+    }
+    FUNCIONARIOS {
+        INT ID_FUNCIONARIO PK
+    }
+    GESTORES {
+        INT ID_GESTOR PK
+    }
+    FUNCIONARIOS |o--o{ ATESTADOS : " "
+    FUNCIONARIOS ||--o{ ATESTADOS : " "
+    FUNCIONARIOS |o--o{ FERIAS : " "
+    FUNCIONARIOS ||--o{ FERIAS : " "
+    GESTORES |o--o{ FERIAS : " "

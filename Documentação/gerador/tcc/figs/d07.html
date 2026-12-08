@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:Arial,sans-serif}
+#alvo{display:inline-block;padding:12px;background:#fff}</style></head><body><div id="alvo"><pre class="mermaid">erDiagram
+    FORMULARIOS {
+        INT ID_FORMULARIO PK
+    }
+    FORMULARIOS_DESTINATARIOS {
+        INT ID_FORMULARIO_DESTINATARIO PK
+        INT ID_FORMULARIO FK
+        INT ID_FUNCIONARIO FK
+        INT ID_SETOR FK
+        INT ID_AVALIADO FK
+    }
+    FORMULARIOS_PARTICIPACOES {
+        CHAR_36 ID_PARTICIPACAO PK
+        INT ID_FORMULARIO FK
+        INT ID_FUNCIONARIO FK
+        INT ID_AVALIADO FK
+    }
+    FUNCIONARIOS {
+        INT ID_FUNCIONARIO PK
+    }
+    SETORES {
+        INT ID_SETOR PK
+    }
+    FORMULARIOS ||--o{ FORMULARIOS_DESTINATARIOS : " "
+    FORMULARIOS ||--o{ FORMULARIOS_PARTICIPACOES : " "
+    FUNCIONARIOS |o--o{ FORMULARIOS_DESTINATARIOS : " "
+    FUNCIONARIOS |o--o{ FORMULARIOS_PARTICIPACOES : " "
+    FUNCIONARIOS ||--o{ FORMULARIOS_PARTICIPACOES : " "
+    SETORES |o--o{ FORMULARIOS_DESTINATARIOS : " "</pre></div>
+<script src="../mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,theme:'neutral',er:{useMaxWidth:false,layoutDirection:'TB',minEntityWidth:100,fontSize:14,entityPadding:10}});
+mermaid.run().then(()=>{document.title='pronto'}).catch(e=>{document.title='erro: '+e});
+</script></body></html>

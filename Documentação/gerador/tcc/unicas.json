@@ -1,0 +1,240 @@
+{
+ "AUDITORIA_MUDANCAS": [
+  [
+   "ID_AUDITORIA_EVENTO",
+   "ORDEM"
+  ]
+ ],
+ "AVISOS_VISUALIZACOES": [
+  [
+   "ID_AVISO",
+   "ID_FUNCIONARIO"
+  ]
+ ],
+ "BANCOS_HORAS": [
+  [
+   "ID_FUNCIONARIO",
+   "DIA_REFERENCIA"
+  ]
+ ],
+ "BENEFICIOS": [
+  [
+   "NOME_BENEFICIO"
+  ]
+ ],
+ "BENEFICIOS_FUNCIONARIOS": [
+  [
+   "ID_FUNCIONARIO",
+   "ID_BENEFICIO"
+  ]
+ ],
+ "CARGOS": [
+  [
+   "NOME_CARGO"
+  ]
+ ],
+ "DESLIGAMENTOS_AGENDADOS": [
+  [
+   "ID_FUNCIONARIO",
+   "VIGENTE"
+  ]
+ ],
+ "FERIADOS": [
+  [
+   "DATA_FERIADO",
+   "NOME_FERIADO"
+  ]
+ ],
+ "FILA_EMAILS": [
+  [
+   "CHAVE_IDEMPOTENCIA"
+  ]
+ ],
+ "FORMULARIOS": [
+  [
+   "ID_FORMULARIO",
+   "ANONIMO"
+  ],
+  [
+   "LINK_PUBLICO_CODIGO"
+  ]
+ ],
+ "FORMULARIOS_CANDIDATOS": [
+  [
+   "ID_FORMULARIO",
+   "EMAIL"
+  ],
+  [
+   "ID_FORMULARIO_CANDIDATO",
+   "ID_FORMULARIO"
+  ]
+ ],
+ "FORMULARIOS_DESTINATARIOS": [
+  [
+   "ID_FORMULARIO",
+   "CHAVE_DESTINO"
+  ]
+ ],
+ "FORMULARIOS_PARTICIPACOES": [
+  [
+   "ID_FORMULARIO",
+   "ID_FUNCIONARIO",
+   "CHAVE_AVALIADO"
+  ]
+ ],
+ "FORMULARIOS_PERGUNTAS": [
+  [
+   "ID_FORMULARIO",
+   "ORDEM"
+  ],
+  [
+   "ID_FORMULARIO_PERGUNTA",
+   "ID_FORMULARIO"
+  ]
+ ],
+ "FORMULARIOS_PERGUNTAS_ALTERNATIVAS": [
+  [
+   "ID_ALTERNATIVA",
+   "ID_FORMULARIO_PERGUNTA"
+  ],
+  [
+   "ID_FORMULARIO_PERGUNTA",
+   "ORDEM"
+  ]
+ ],
+ "FUNCIONARIOS": [
+  [
+   "EMAIL_CORPORATIVO"
+  ],
+  [
+   "MATRICULA"
+  ]
+ ],
+ "FUNCIONARIOS_DETALHES": [
+  [
+   "CPF"
+  ],
+  [
+   "ID_FUNCIONARIO"
+  ]
+ ],
+ "GESTORES": [
+  [
+   "ID_FUNCIONARIO"
+  ]
+ ],
+ "HOLERITES": [
+  [
+   "ID_FUNCIONARIO",
+   "ANO",
+   "MES",
+   "TIPO_HOLERITE",
+   "VERSAO"
+  ]
+ ],
+ "NIVEIS_DE_ACESSO": [
+  [
+   "NOME_NIVEL_ACESSO"
+  ]
+ ],
+ "PAGAMENTOS_EXCECOES": [
+  [
+   "ANO",
+   "MES"
+  ]
+ ],
+ "PONTOS": [
+  [
+   "ID_FUNCIONARIO",
+   "DATA"
+  ]
+ ],
+ "PONTOS_MANUTENCOES": [
+  [
+   "ID_MANUTENCAO_PONTO",
+   "ID_PONTO"
+  ],
+  [
+   "CHAVE_PENDENTE"
+  ]
+ ],
+ "PONTOS_MANUTENCOES_ITENS": [
+  [
+   "ID_MANUTENCAO_PONTO",
+   "DATA_HORA_PROPOSTA"
+  ]
+ ],
+ "PONTOS_MARCACOES": [
+  [
+   "ID_MARCACAO",
+   "ID_PONTO"
+  ],
+  [
+   "ID_PONTO",
+   "DATA_HORA_MARCACAO"
+  ]
+ ],
+ "REFRESH_TOKENS": [
+  [
+   "TOKEN_HASH"
+  ]
+ ],
+ "SETORES": [
+  [
+   "NOME_SETOR"
+  ]
+ ],
+ "TAREFAS_AGENDADAS": [
+  [
+   "CHAVE_IDEMPOTENCIA"
+  ]
+ ],
+ "TREINAMENTOS_CERTIFICADOS": [
+  [
+   "CODIGO_VALIDACAO"
+  ],
+  [
+   "ID_TREINAMENTO",
+   "ID_FUNCIONARIO"
+  ]
+ ],
+ "TREINAMENTOS_FUNCIONARIOS": [
+  [
+   "ID_TREINAMENTO",
+   "ID_FUNCIONARIO"
+  ]
+ ],
+ "TREINAMENTOS_MODULOS": [
+  [
+   "ID_TREINAMENTO",
+   "ORDEM"
+  ]
+ ],
+ "TREINAMENTOS_MODULOS_PROGRESSO": [
+  [
+   "ID_MODULO",
+   "ID_FUNCIONARIO"
+  ]
+ ],
+ "TREINAMENTOS_PUBLICO": [
+  [
+   "ID_TREINAMENTO",
+   "CHAVE_DESTINO"
+  ]
+ ],
+ "USUARIOS": [
+  [
+   "ID_FUNCIONARIO"
+  ]
+ ],
+ "USUARIOS_TOKENS_SENHA": [
+  [
+   "ID_USUARIO",
+   "TIPO",
+   "EM_ABERTO"
+  ],
+  [
+   "TOKEN_HASH"
+  ]
+ ]
+}

@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:Arial,sans-serif}
+#alvo{display:inline-block;padding:12px;background:#fff}</style></head><body><div id="alvo"><pre class="mermaid">erDiagram
+    BANCOS_HORAS {
+        INT ID_BANCO_HORAS PK
+        INT ID_FUNCIONARIO FK
+    }
+    FUNCIONARIOS {
+        INT ID_FUNCIONARIO PK
+    }
+    PONTOS {
+        INT ID_PONTO PK
+        INT ID_FUNCIONARIO FK
+    }
+    PONTOS_MANUTENCOES {
+        INT ID_MANUTENCAO_PONTO PK
+        INT ID_PONTO FK
+        INT ID_MARCACAO FK
+        INT ID_FUNCIONARIO FK
+        INT ID_GESTOR FK
+        INT ID_FUNCIONARIO_RH FK
+    }
+    PONTOS_MANUTENCOES_ITENS {
+        INT ID_MANUTENCAO_PONTO_ITEM PK
+        INT ID_MANUTENCAO_PONTO FK
+        INT ID_PONTO FK
+        INT ID_MARCACAO FK
+    }
+    PONTOS_MARCACOES {
+        INT ID_MARCACAO PK
+        INT ID_PONTO FK
+    }
+    FUNCIONARIOS ||--o{ BANCOS_HORAS : " "
+    FUNCIONARIOS ||--o{ PONTOS : " "
+    FUNCIONARIOS |o--o{ PONTOS_MANUTENCOES : " "
+    FUNCIONARIOS ||--o{ PONTOS_MANUTENCOES : " "
+    PONTOS ||--o{ PONTOS_MANUTENCOES : " "
+    PONTOS ||--o{ PONTOS_MARCACOES : " "
+    PONTOS_MANUTENCOES ||--o{ PONTOS_MANUTENCOES_ITENS : " "
+    PONTOS_MARCACOES |o--o{ PONTOS_MANUTENCOES : " "
+    PONTOS_MARCACOES |o--o{ PONTOS_MANUTENCOES_ITENS : " "</pre></div>
+<script src="../mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,theme:'neutral',er:{useMaxWidth:false,layoutDirection:'TB',minEntityWidth:100,fontSize:14,entityPadding:10}});
+mermaid.run().then(()=>{document.title='pronto'}).catch(e=>{document.title='erro: '+e});
+</script></body></html>
