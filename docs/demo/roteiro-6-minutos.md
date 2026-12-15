@@ -1,37 +1,45 @@
-# Roteiro de 6 minutos: apresentação do site
+# Roteiro de 6 minutos: passeio pelas áreas principais do site
 
-Versão curta do [roteiro de 15 minutos](roteiro-da-demo.md), para a parte da banca em que o site é mostrado funcionando. A ideia é contar **um dia de trabalho** com quatro pessoas do seed (funcionário, gestor, RH) e fechar com os números do projeto. O que não cabe nos 6 minutos está na última seção, pronto para responder perguntas.
+Versão curta do [roteiro de 15 minutos](roteiro-da-demo.md), para a parte da banca em que o site é mostrado funcionando. A ideia é um **passeio pelo site**: os três perfis (funcionário, gestor e RH), o que cada um enxerga no menu e o essencial de cada área, com apenas duas ações ao vivo (aprovar e confirmar um pedido de férias). O que não cabe nos 6 minutos está na última seção, pronto para responder perguntas.
 
-**Existe um vídeo deste roteiro** (gravado no ambiente do Azure em 07/12/2026), com legendas de "o que dizer". Ele serve para o dono ver o ritmo e de plano B se a rede falhar. Para gerar de novo: `SITE=https://<site>.azurewebsites.net node deploy/azure/gravar-roteiro.mjs <pasta>` (veja o cabeçalho do script; ele altera o sistema, então só em ambiente de demonstração).
+**Existe um vídeo de ensaio** (gravado no ambiente do Azure em 07/12/2026) com um roteiro anterior, o de "um dia de trabalho" (ponto, pedido de férias em duas etapas, holerite). Ele mostra o sistema funcionando e serve de plano B se a rede falhar, mas **não segue a ordem deste passeio**. Para gravar de novo: `SITE=https://<site>.azurewebsites.net node deploy/azure/gravar-roteiro.mjs <pasta>` (veja o cabeçalho do script; ele altera o sistema, então só em ambiente de demonstração).
 
 ## O que mostrar (6 minutos)
 
+Três pessoas do seed, uma por perfil: **Lucas** (funcionário), **Rafael** (gestor de Tecnologia) e **Helena** (RH). Cada uma fica numa janela do navegador já logada.
+
 | Tempo | Quem | O que fazer | O que dizer |
 |---|---|---|---|
-| 0:00 a 0:25 | tela de entrar | Mostre a tela de login e o endereço `https://...azurewebsites.net` | É um sistema web de RH com três perfis (funcionário, gestor e RH), no ar no Azure, com HTTPS. Vou mostrar o dia a dia de três pessoas. |
-| 0:25 a 1:15 | **Diego** (funcionário) | Entre. Mostre o início (ponto, banco de horas, férias, avisos). **Registrar entrada**. Abra **Meu ponto**. | A hora vem do servidor; o sistema cuida de intervalo, jornada e banco de horas. No espelho ele confere as horas e pode pedir ajuste. |
-| 1:15 a 2:00 | **Diego** | **Férias → Pedir férias**: 15 dias começando numa segunda-feira daqui a mais de 30 dias, com uma mensagem. **Enviar pedido**. | O sistema confere saldo, antecedência e sobreposição antes de aceitar (a lista de conferências aparece no formulário). O pedido vai ao gestor e depois ao RH, e cada decisão gera um e-mail. |
-| 2:00 a 2:30 | **Rafael** (gestor) | **Painel da equipe**: **Aprovar** o pedido do Diego. | Primeira etapa: só o gestor do setor aprova. |
-| 2:30 a 3:00 | **Helena** (RH) | Abra **Revisar** em "Pedidos de férias": **Confirmar** o pedido do Diego. | Segunda etapa: o RH confirma e o Diego passa a ver o pedido como aprovado. |
-| 3:00 a 4:00 | **Helena** | **Painel** (pendências, presença agora, últimas alterações). **Pedidos de benefícios**: **Aprovar** um. **Log de auditoria**. | Um benefício só fica ativo depois de aprovado. Tudo o que foi feito fica no log (quem, quando e o quê) e nenhuma tela edita nem apaga esse registro. |
-| 4:00 a 4:45 | **Lucas** (funcionário) | **Holerites → Baixar PDF**. | Os arquivos ficam no armazenamento do Azure; o download usa um link temporário que vale poucos minutos. |
-| 4:45 a 5:30 | **Lucas** | Digite na barra do navegador o endereço `/rh/painel`. | O perfil vem da sessão: o sistema recusa, e a API também responde 403. Cada pessoa só vê o que é dela. |
-| 5:30 a 6:00 | slide ou cartão | Os números do projeto. | 226 operações na API, 48 tabelas, 5.733 testes automatizados, 13 casos de teste aprovados no sistema real, no ar no Azure com HTTPS. Fica como melhoria: aplicativo móvel, ponto offline e perfil Admin. |
+| 0:00 a 0:30 | tela de entrar | Mostre a tela de login e o endereço `https://...azurewebsites.net`. | É um sistema web de RH, no ar no Azure com HTTPS. Tem três perfis (funcionário, gestor e RH) e o menu muda conforme o perfil. Vou passar pelas áreas principais de cada um. |
+| 0:30 a 1:00 | **Lucas** (funcionário) | **Início**: ponto de hoje, banco de horas, férias e avisos. Clique em **Registrar entrada**. | A tela inicial junta o que a pessoa precisa no dia. A hora do ponto vem do servidor, não do computador dela. |
+| 1:00 a 1:30 | **Lucas** | **Meu ponto** (espelho do mês) e **Férias** (saldo, pedidos e o botão **Pedir férias**; abra o formulário e mostre as conferências, sem enviar). | O espelho mostra o mês com as horas e permite pedir ajuste ou enviar atestado. Nas férias, o sistema confere saldo, antecedência e sobreposição antes de aceitar. |
+| 1:30 a 2:00 | **Lucas** | **Holerites → Baixar PDF**. Depois passe pelo menu: **Avisos**, **Treinamentos**, **Benefícios**. | Os arquivos ficam no armazenamento do Azure e o download usa um link temporário. O resto do menu é a comunicação do RH, os treinamentos com certificado e os benefícios da pessoa. |
+| 2:00 a 2:45 | **Rafael** (gestor) | **Painel da equipe**: quem está trabalhando hoje, a linha do tempo de férias da equipe e **Esperando sua aprovação**. Clique em **Aprovar** no pedido do Lucas. | O gestor só enxerga o próprio setor. O pedido do Lucas chegou aqui e é a primeira etapa; depois ele vai ao RH. |
+| 2:45 a 3:15 | **Rafael** | **Ponto da equipe** (pedidos de ajuste e atestados) e, se der, **Formulários** ou **Advertências** do setor. | Ele acompanha o ponto da equipe, aprova ajustes e participa de avaliações e advertências do setor. |
+| 3:15 a 4:00 | **Helena** (RH) | **Painel**: pendências, presença agora e treinamentos em andamento. Em **Pedidos de férias**, abra **Revisar** e **Confirme** o pedido do Lucas. | O RH enxerga a empresa toda. O pedido que o Rafael aprovou chegou aqui; com a confirmação do RH ele passa a valer para o Lucas. |
+| 4:00 a 4:45 | **Helena** | **Colaboradores** (lista, filtros e ficha; mostre os botões **Adicionar colaborador** e **Enviar holerites em lote**). | Aqui o RH cadastra e acompanha as pessoas. Dá para adicionar uma pessoa ou importar uma planilha (opção dentro de **Adicionar colaborador**), e enviar os holerites de todos de uma vez. |
+| 4:45 a 5:15 | **Helena** | **Treinamentos** e **Formulários** (passe rápido), **Ponto e feriados** e **Cadastros** (cargos e setores). | Treinamentos obrigatórios com certificado, formulários de admissão, avaliação e pesquisa, espelho de ponto de todos e as tabelas de apoio que viram as opções do sistema. |
+| 5:15 a 5:35 | **Helena** | **Log de auditoria**: mostre as linhas mais recentes (a aprovação do Rafael e a confirmação dela). | Tudo o que foi feito fica registrado (quem, quando e o quê) e nenhuma tela edita nem apaga esse registro. |
+| 5:35 a 6:00 | **Lucas** | Digite na barra do navegador o endereço `/rh/painel`. Depois mostre o slide dos números. | O perfil vem da sessão: o sistema recusa, e a API também responde 403. Cada pessoa só vê o que é dela. 226 operações na API, 48 tabelas, 5.733 testes automatizados e 13 casos de teste aprovados no sistema real. |
 
 ## Preparação (véspera e uma hora antes)
 
-1. **Ambiente no ar:** recrie na véspera, seguindo [`docs/azure/passo-a-passo.md`](../azure/passo-a-passo.md), com o seed e os exemplos (holerites e atestado). Confira o `/health` e o login das quatro pessoas.
-2. **Quatro janelas (ou perfis) do navegador já logadas:** `diego.farias`, `rafael.costa`, `helena.martins` e `lucas.pereira` (senha `Demo#RH2026`, domínio `@rhsystem-demo.example`). **Ao vivo ninguém digita login**: troque de janela. No vídeo, a mesma janela troca de pessoa (sair e entrar) para caber numa só gravação.
+1. **Ambiente no ar:** recrie na véspera, seguindo [`docs/azure/passo-a-passo.md`](../azure/passo-a-passo.md), com o seed e os exemplos (holerites e atestado). Confira o `/health` e o login das três pessoas.
+2. **Três janelas (ou perfis) do navegador já logadas:** `lucas.pereira`, `rafael.costa` e `helena.martins` (senha `Demo#RH2026`, domínio `@rhsystem-demo.example`). **Ao vivo ninguém digita login**: troque de janela. Abra cada tela do passeio uma vez antes de começar, para o sistema "aquecer".
 3. **Tela de 1280 px ou mais** (o site foi desenhado só para computador) e zoom 100%.
-4. **Dados do dia:** o Diego não pode ter batido o ponto hoje; o pedido de férias dele precisa de datas de hoje (o sistema recusa antecedência menor que 30 dias, início em véspera de feriado ou fim de semana e sobreposição com férias dele). O painel da Helena deve ter pelo menos dois pedidos de benefício e um pedido de férias esperando.
-5. **Ensaiar uma vez** no mesmo ambiente: o roteiro consome os pedidos do seed (um pedido de benefício e o pedido novo do Diego). Para ensaiar de novo, recrie o seed ou use outras pessoas.
-6. **Plano B:** o vídeo gravado deste roteiro e prints de cada passo.
-7. **Dica de tempo:** o passo das férias é o mais longo (três pessoas). Se estiver atrasado, pule o espelho de ponto do Diego e o log de auditoria.
+4. **Dados do dia:**
+   - O pedido de férias do Lucas (22/01 a 05/02) tem de estar **esperando o Rafael** (vem do seed) e o da Camila **esperando o RH**. O painel da Helena também mostra pedidos de benefícios.
+   - O Lucas não pode ter batido o ponto no dia.
+   - **Presença agora:** o seed grava o ponto "de hoje" só no dia em que roda. Para o painel da Helena mostrar gente trabalhando, registre a entrada de algumas pessoas (por exemplo Rafael e Lucas) de manhã.
+5. **Ensaiar sem clicar em Aprovar e Confirmar:** o seed só roda uma vez, então cada clique gasta uma pendência. Passe por todas as telas, mas deixe os dois cliques para a apresentação.
+6. **Plano B:** o vídeo de ensaio (fluxo anterior) e prints de cada tela do passeio.
+7. **Dica de tempo:** se estiver atrasado, corte **Cadastros**, **Formulários** do setor e o menu extra do Lucas (Avisos, Treinamentos e Benefícios). Não corte o log de auditoria nem a recusa do `/rh/painel`, que são os que mais mostram o cuidado com segurança.
 
 ## Se sobrar tempo ou a banca perguntar
 
 Todos estes fluxos funcionam e têm teste (os 13 casos do TCC e o [roteiro de 15 minutos](roteiro-da-demo.md)):
 
+- **Pedir férias de ponta a ponta** (funcionário pede, gestor aprova, RH confirma e cada decisão gera um e-mail).
 - **Importar colaboradores por planilha** (prévia com erros por linha, matrícula gerada, convite na fila).
 - **Treinamento com certificado**, inclusive **vídeo por arquivo** (provado no Azure em 07/12/2026: o arquivo vem do armazenamento e toca na tela) e a conferência pública do certificado.
 - **Atestado** (a pessoa envia, o RH valida) e **formulário de admissão**.
