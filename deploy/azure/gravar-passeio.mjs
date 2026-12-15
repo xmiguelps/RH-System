@@ -2,7 +2,7 @@
 // principais do site nos tres perfis (Lucas, Rafael e Helena), com legendas de "o que dizer", cursor e clique visiveis.
 // Serve de plano B (o video) e de ensaio.
 //
-//   SITE=https://<site>.azurewebsites.net node deploy/azure/gravar-passeio.mjs <pasta-de-saida> [--sem-alterar] [--teste]
+//   SITE=https://<site>.azurewebsites.net node deploy/azure/gravar-passeio.mjs <pasta-de-saida> [--sem-alterar] [--sem-legendas] [--teste]
 //
 // Pre-requisitos: o ambiente no ar com o seed da demonstracao e os exemplos (docs/azure/passo-a-passo.md), `npm ci` no
 // front-end (traz o playwright-core) e o Microsoft Edge instalado. Grava um .webm na pasta; para MP4:
@@ -10,7 +10,9 @@
 // ATENCAO: sem --sem-alterar o roteiro ALTERA o sistema (o Lucas registra a entrada, o Rafael aprova e a Helena confirma o
 // pedido de ferias do Lucas, o Lucas baixa um holerite): use um ambiente de demonstracao, nunca um com dados reais.
 // --sem-alterar percorre as mesmas telas mas so MOSTRA os tres botoes que alteram (o cursor para em cima, sem clicar); serve
-// para ensaiar sem gastar o pedido de ferias do seed (que so roda uma vez). --teste so mostra a abertura e o login do Lucas.
+// para ensaiar sem gastar o pedido de ferias do seed (que so roda uma vez). --sem-legendas grava so as acoes (cursor e cliques),
+// sem a barra de "Fala: ..." e sem o cartao final de numeros, com os mesmos tempos; serve para narrar por cima. --teste so mostra
+// a abertura e o login do Lucas.
 import { createRequire } from 'node:module'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -28,6 +30,7 @@ const DOMINIO = '@rhsystem-demo.example'
 const PASTA = path.resolve(process.argv[2] ?? '.')
 const TESTE = process.argv.includes('--teste')
 const SEM_ALTERAR = process.argv.includes('--sem-alterar')
+const SEM_LEGENDAS = process.argv.includes('--sem-legendas')
 fs.mkdirSync(PASTA, { recursive: true })
 
 // ---------------------------------------------------------------- navegador e ajudantes
@@ -45,8 +48,8 @@ const T0 = Date.now()
 const pausa = (ms) => p.waitForTimeout(ms)
 const ate = async (s) => { const falta = T0 + s * 1000 - Date.now(); if (falta > 0) await pausa(falta); else console.log(`   (atraso de ${Math.round(-falta / 1000)} s em ${s} s)`) }
 const log = (m) => console.log(`[${String(Math.round((Date.now() - T0) / 1000)).padStart(3)} s] ${m}`)
-const passo = (t) => p.evaluate((x) => window.__demo?.passo(x), t)
-const legenda = (t) => p.evaluate((x) => window.__demo?.legenda(x), t)
+const passo = (t) => (SEM_LEGENDAS ? Promise.resolve() : p.evaluate((x) => window.__demo?.passo(x), t))
+const legenda = (t) => (SEM_LEGENDAS ? Promise.resolve() : p.evaluate((x) => window.__demo?.legenda(x), t))
 const quieto = () => p.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
 
 async function mover(loc) {
@@ -267,16 +270,20 @@ await tentar('sem-permissao', async () => {
   await legenda('Fala: o sistema recusa: o perfil vem da sessão, e a API também responde 403. Cada pessoa só vê o que é dela.')
   await pausa(5500)
 })
-await passo('Fechamento')
-await legenda('Fala: para fechar, o projeto em números.')
-await p.evaluate(() => window.__demo.cartao('RH System em números', [
-  '226 operações na API, descritas em um contrato OpenAPI',
-  '48 tabelas no banco de dados MySQL, com 36 gatilhos e 28 procedures',
-  '5.733 testes automatizados e 13 casos de teste aprovados no sistema real',
-  'No ar no Azure, com HTTPS, banco gerenciado e e-mail',
-  'Fica como melhoria: aplicativo móvel, ponto offline e perfil Admin',
-]))
-await pausa(8000)
+if (!SEM_LEGENDAS) {
+  await passo('Fechamento')
+  await legenda('Fala: para fechar, o projeto em números.')
+  await p.evaluate(() => window.__demo.cartao('RH System em números', [
+    '226 operações na API, descritas em um contrato OpenAPI',
+    '48 tabelas no banco de dados MySQL, com 36 gatilhos e 28 procedures',
+    '5.733 testes automatizados e 13 casos de teste aprovados no sistema real',
+    'No ar no Azure, com HTTPS, banco gerenciado e e-mail',
+    'Fica como melhoria: aplicativo móvel, ponto offline e perfil Admin',
+  ]))
+  await pausa(8000)
+} else {
+  await pausa(2000)
+}
 
 await ctx.close()
 const video = await p.video()?.path()
