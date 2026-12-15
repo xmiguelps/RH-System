@@ -2,7 +2,7 @@
 
 Versão curta do [roteiro de 15 minutos](roteiro-da-demo.md), para a parte da banca em que o site é mostrado funcionando. A ideia é um **passeio pelo site**: os três perfis (funcionário, gestor e RH), o que cada um enxerga no menu e o essencial de cada área, com apenas duas ações ao vivo (aprovar e confirmar um pedido de férias). O que não cabe nos 6 minutos está na última seção, pronto para responder perguntas.
 
-**Existe um vídeo de ensaio** (gravado no ambiente do Azure em 07/12/2026) com um roteiro anterior, o de "um dia de trabalho" (ponto, pedido de férias em duas etapas, holerite). Ele mostra o sistema funcionando e serve de plano B se a rede falhar, mas **não segue a ordem deste passeio**. Para gravar de novo: `SITE=https://<site>.azurewebsites.net node deploy/azure/gravar-roteiro.mjs <pasta>` (veja o cabeçalho do script; ele altera o sistema, então só em ambiente de demonstração).
+**Existe um vídeo deste passeio** (gravado no ambiente do Azure em 14/12/2026, sem áudio), com legendas de "o que dizer" e os mesmos tempos da tabela abaixo. Ele serve de plano B se a rede falhar e de ensaio. Para gravar de novo: `SITE=https://<site>.azurewebsites.net node deploy/azure/gravar-passeio.mjs <pasta>` (veja o cabeçalho do script). Ele altera o sistema (o Lucas registra a entrada, o Rafael aprova e a Helena confirma o pedido de férias do Lucas), então só em ambiente de demonstração; com `--sem-alterar` ele percorre as mesmas telas e só mostra os botões, sem clicar neles. O roteiro anterior, o de "um dia de trabalho" (ponto, pedido de férias em duas etapas e holerite), continua com o script `deploy/azure/gravar-roteiro.mjs`.
 
 ## O que mostrar (6 minutos)
 
@@ -32,7 +32,7 @@ Três pessoas do seed, uma por perfil: **Lucas** (funcionário), **Rafael** (ges
    - O Lucas não pode ter batido o ponto no dia.
    - **Presença agora:** o seed grava o ponto "de hoje" só no dia em que roda. Para o painel da Helena mostrar gente trabalhando, registre a entrada de algumas pessoas (por exemplo Rafael e Lucas) de manhã.
 5. **Ensaiar sem clicar em Aprovar e Confirmar:** o seed só roda uma vez, então cada clique gasta uma pendência. Passe por todas as telas, mas deixe os dois cliques para a apresentação.
-6. **Plano B:** o vídeo de ensaio (fluxo anterior) e prints de cada tela do passeio.
+6. **Plano B:** o vídeo deste passeio e prints de cada tela.
 7. **Dica de tempo:** se estiver atrasado, corte **Cadastros**, **Formulários** do setor e o menu extra do Lucas (Avisos, Treinamentos e Benefícios). Não corte o log de auditoria nem a recusa do `/rh/painel`, que são os que mais mostram o cuidado com segurança.
 
 ## Se sobrar tempo ou a banca perguntar
